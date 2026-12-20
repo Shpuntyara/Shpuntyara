@@ -1,16 +1,38 @@
-## Shpuntyara
+[![Shpuntyara • Gildra / WowArcana](art/dusk.svg)](https://wowarcana.com/)
 
-**[Gildra](https://github.com/Gildra-Foundation/Gildra) · [WowArcana](https://wowarcana.com)**<br>
-I use combat simulations and live auction prices to answer two questions for WoW players. Which build deals the most damage within your budget? Which gives you the biggest gain per gold?
+<p align="center"><b>I build tools for World of Warcraft players.</b><br>Pick a realm, set a budget and see what your gold can buy.</p>
 
-**[Gildra Server](https://github.com/Gildra-Foundation/Server) · [DevOps Skill](https://github.com/Manacost-Labs/devops-skill)**<br>
-I automate deployments and recovery checks, including restoring backups into isolated databases and comparing them with the source.
+<p align="center"><a href="https://wowarcana.com/wow/auction"><img width="49%" src="art/power.svg" alt="Open the Retail auction"></a> <a href="https://wowarcana.com/wow/forever/auction"><img width="49%" src="art/value.svg" alt="Open the Forever auction"></a></p>
 
-### Gildra commit history
+<details>
+<summary><b>Inspect a build</b> · Fury Warrior, 10,000 gold</summary>
+
+A real Forever auction snapshot. The warrior starts at **415.39 DPS** with an empty neck slot. The same quick search gives two answers.
+
+**Highest DPS** · 421.11 DPS for 29g 99s 99c<br>
+Vermilion Necklace of Strength
+
+**Best gain per gold** · 417.91 DPS for 3g 22s 98c<br>
+Quicksilver Pendant of Strength and Engraved Pauldrons of Strength
+
+The second build gives **4.1× more damage gain per gold**. The first deals 3.20 more DPS overall.
+
+[See the measurements](https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-closeout.md)
+
+</details>
+
+[![Engine room](art/systems.svg)](https://github.com/Gildra-Foundation/Gildra)
+
+<p align="center"><a href="https://github.com/Gildra-Foundation/Gildra"><b>Gildra</b></a>　·　<a href="https://github.com/Gildra-Foundation/Server"><b>Infrastructure</b></a>　·　<a href="https://github.com/Manacost-Labs/devops-skill"><b>DevOps</b></a></p>
+
+<details>
+<summary><b>Commit log</b> · Development, production and Windows</summary>
 
 [My work on dev](https://github.com/Gildra-Foundation/Gildra/commits/dev/?author=Shpuntyara) · [My work on master](https://github.com/Gildra-Foundation/Gildra/commits/master/?author=Shpuntyara)
 
 [Development](https://github.com/Gildra-Foundation/Gildra/commits/dev/) · [Production](https://github.com/Gildra-Foundation/Gildra/commits/master/) · [Windows app](https://github.com/Gildra-Foundation/Gildra/commits/desktop/gear-planner-windows/)
+
+</details>
 
 <details>
 <summary>Archived experiments and branches</summary>
