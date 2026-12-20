@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="680" height="200" viewBox="0 0 680 200">
+<title>Retail auction</title><defs>
+<radialGradient id="light"><stop stop-color="white"/><stop offset=".18" stop-color="#f5be73" stop-opacity=".85"/><stop offset="1" stop-color="#f5be73" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ffe1a7"/><stop offset="1" stop-color="#b1793f"/></linearGradient>
+</defs><style>text{font-family:Georgia,'Times New Roman',serif;fill:url(#metal);text-anchor:middle}
+@media(prefers-reduced-motion:no-preference){
+@keyframes pulse{0%,100%{opacity:.22}50%{opacity:.8}}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}20%,80%{opacity:.7}100%{transform:translate(95px,-205px);opacity:0}}
+@keyframes flare{0%{transform:translateY(400px);opacity:0}12%,42%{opacity:.8}60%,100%{transform:translateY(-120px);opacity:0}}
+.p{animation:pulse 4s ease-in-out infinite}.f{animation:flare 6s linear infinite}.snow{animation:drift 5s linear infinite}}
+</style>
+<defs><linearGradient id="bg"><stop stop-color="#512e13"/><stop offset="1" stop-color="#100c09"/></linearGradient></defs>
+<rect width="680" height="200" fill="url(#bg)"/>
+<g fill="none" stroke="#f5be73" stroke-width="2">
+<path opacity=".6" d="M30 10H650L670 30V170L650 190H30L10 170V30Z"/>
+<g transform="translate(114 100)"><circle r="65" opacity=".5"/><path d="M0 -81L81 0 0 81 -81 0Z" opacity=".6"/><path stroke-width="4" d="M-32 19L-42 -25 -17 -5 0 -41 17 -5 42 -25 32 19Z M-32 29H32 M0 -12L7 0 0 12 -7 0Z"/><g class="p" stroke="none"><ellipse cx="0" cy="0" rx="48" ry="48" fill="url(#light)"/></g></g>
+<path stroke-width="5" d="M554 100H620M596 76L620 100 596 124"/></g>
+<text x="362" y="100" font-size="80">Retail</text><text x="362" y="157" style="font:36px Georgia,serif;letter-spacing:7px;fill:#f5be73">AUCTION</text></svg>

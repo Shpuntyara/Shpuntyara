@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="126" viewBox="0 0 1440 126">
+<title>Gildra engineering</title><defs>
+<radialGradient id="light"><stop stop-color="white"/><stop offset=".18" stop-color="#80e7e4" stop-opacity=".85"/><stop offset="1" stop-color="#80e7e4" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ffe1a7"/><stop offset="1" stop-color="#b1793f"/></linearGradient>
+</defs><style>text{font-family:Georgia,'Times New Roman',serif;fill:url(#metal);text-anchor:middle}
+@media(prefers-reduced-motion:no-preference){
+@keyframes pulse{0%,100%{opacity:.22}50%{opacity:.8}}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}20%,80%{opacity:.7}100%{transform:translate(95px,-205px);opacity:0}}
+@keyframes flare{0%{transform:translateY(400px);opacity:0}12%,42%{opacity:.8}60%,100%{transform:translateY(-120px);opacity:0}}
+.p{animation:pulse 4s ease-in-out infinite}.f{animation:flare 6s linear infinite}.snow{animation:drift 5s linear infinite}}
+</style><rect width="1440" height="126" fill="#150f0b"/><path stroke="#956537" stroke-width="2" d="M50 63H365M1075 63H1390"/><path fill="#f7be76" d="M365 63l16 -10 16 10 -16 10zM1075 63l-16 -10 -16 10 16 10z"/><text x="720" y="82" font-size="57" letter-spacing="7">ENGINE ROOM</text></svg>
