@@ -1,8 +1,8 @@
-[![Shpuntyara • Gildra / WowArcana](art/dusk.svg)](https://wowarcana.com/)
+[![Shpuntyara • Gildra / WowArcana](art/winter.svg)](https://wowarcana.com/)
 
 <p align="center"><b>I build tools for World of Warcraft players.</b><br>Pick an auction and set your budget.</p>
 
-<p align="center"><a href="https://wowarcana.com/wow/auction"><img width="49%" src="art/power.svg" alt="Open the Retail auction"></a> <a href="https://wowarcana.com/wow/forever/auction"><img width="49%" src="art/value.svg" alt="Open the Forever auction"></a></p>
+<p align="center"><a href="https://wowarcana.com/wow/auction"><img width="49%" src="art/retail.svg" alt="Open the Retail auction"></a> <a href="https://wowarcana.com/wow/forever/auction"><img width="49%" src="art/forever.svg" alt="Open the Forever auction"></a></p>
 
 <details>
 <summary><b>Inspect a build</b> · Fury Warrior, 10,000 gold</summary>
@@ -21,7 +21,7 @@ The second build gives **4.1× more damage gain per gold**. The first deals 3.20
 
 </details>
 
-[![Engine room](art/systems.svg)](https://github.com/Gildra-Foundation/Gildra)
+[![Engine room](art/forge.svg)](https://github.com/Gildra-Foundation/Gildra)
 
 <p align="center"><a href="https://github.com/Gildra-Foundation/Gildra"><b>Gildra</b></a>　·　<a href="https://github.com/Gildra-Foundation/Server"><b>Infrastructure</b></a>　·　<a href="https://github.com/Manacost-Labs/devops-skill"><b>DevOps</b></a></p>
 
