@@ -1,6 +1,6 @@
 [![Shpuntyara • Gildra / WowArcana](art/dusk.svg)](https://wowarcana.com/)
 
-<p align="center"><b>I build tools for World of Warcraft players.</b><br>Pick a realm, set a budget and see what your gold can buy.</p>
+<p align="center"><b>I build tools for World of Warcraft players.</b><br>Pick an auction and set your budget.</p>
 
 <p align="center"><a href="https://wowarcana.com/wow/auction"><img width="49%" src="art/power.svg" alt="Open the Retail auction"></a> <a href="https://wowarcana.com/wow/forever/auction"><img width="49%" src="art/value.svg" alt="Open the Forever auction"></a></p>
 
@@ -26,7 +26,7 @@ The second build gives **4.1× more damage gain per gold**. The first deals 3.20
 <p align="center"><a href="https://github.com/Gildra-Foundation/Gildra"><b>Gildra</b></a>　·　<a href="https://github.com/Gildra-Foundation/Server"><b>Infrastructure</b></a>　·　<a href="https://github.com/Manacost-Labs/devops-skill"><b>DevOps</b></a></p>
 
 <details>
-<summary><b>Commit log</b> · Development, production and Windows</summary>
+<summary><b>Commit log</b> · Dev, prod and Windows</summary>
 
 [My work on dev](https://github.com/Gildra-Foundation/Gildra/commits/dev/?author=Shpuntyara) · [My work on master](https://github.com/Gildra-Foundation/Gildra/commits/master/?author=Shpuntyara)
 
