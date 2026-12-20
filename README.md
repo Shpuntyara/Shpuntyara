@@ -1,14 +1,7 @@
-![Daniel · Shpuntyara — Automation, Robotics and DevOps](workshop.svg)
-
-I’m an automation specialist based in Warsaw, Poland. I work on warehouse systems, game simulations and the infrastructure that runs them.
-
-### Selected work
+## Shpuntyara
 
 **[Gildra](https://github.com/Gildra-Foundation/Gildra) · [WowArcana](https://wowarcana.com)**<br>
 I use combat simulations and live auction prices to answer two questions for WoW players. Which build deals the most damage within your budget? Which gives you the biggest gain per gold?
-
-**[WMS Platform](https://github.com/Shpuntyara/wms-platform)**<br>
-A warehouse prototype in Go. I’m building the workflow from receiving goods to scanning them into storage, including recovery when a scanner misses a confirmation.
 
 **[Gildra Server](https://github.com/Gildra-Foundation/Server) · [DevOps Skill](https://github.com/Manacost-Labs/devops-skill)**<br>
 I automate deployments and recovery checks, including restoring backups into isolated databases and comparing them with the source.
