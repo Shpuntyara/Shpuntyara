@@ -62,7 +62,7 @@ def control(key,title,index,sub='',wide=False,tint=gold):
     i={'inspect':0,'forge':1,'log':2,'archive':3,'source':1,'infra':0,'ops':2,
        'bench':1,'rules':0,'mydev':2,'myprod':1,'dev':2,'prod':1,'windows':0}.get(key,index%4)
     c,back,base,realm,_,_=realms[i]
-    w,h=(1000,122) if wide else (480,102)
+    w,h=(1000,122) if wide else (480,124)
     mid=h//2
     from random import Random
     rand=Random(key)
@@ -75,11 +75,11 @@ def control(key,title,index,sub='',wide=False,tint=gold):
     for dx,sx in [(0,1),(w,-1)]:
         for dy,sy in [(0,1),(h,-1)]:
             edges+=f'<g transform="translate({dx} {dy}) scale({sx} {sy})" fill="url(#alloy)"><path d="M1 39V1H74L39 6H21L6 21V32Z M8 8H16L8 16Z M11 24L25 10L50 10L28 13Z"/><path d="M3 32L9 40L3 47Z"/></g>'
-    text=label(165 if wide else 113,77 if wide else 62,title,44 if wide else (30 if len(title)>16 else 34),ivory,'start',True,1 if wide else 0)
+    text=label(165 if wide else 123,77 if wide else 73,title,44 if wide else (30 if len(title)>16 else 34),ivory,'start',True,1 if wide else 0)
     if wide:
         text+=label(925,53,realm.upper(),20,c,'end',True,4)+label(925,86,sub,23,ivory,'end')
     else:
-        text+=f'<path d="M433 58L447 44H435M447 44V56" fill="none" stroke="{c}" stroke-width="2"/>'
+        text+=f'<path d="M433 69L447 55H435M447 55V67" fill="none" stroke="{c}" stroke-width="2"/>'
     (folder/(key+'.svg')).write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 <title>{title} · {realm}</title>
 <defs>
@@ -97,7 +97,7 @@ def control(key,title,index,sub='',wide=False,tint=gold):
 <rect width="{w}" height="{h}" fill="url(#stone)"/>
 <rect x="4" y="4" width="{w-8}" height="{h-8}" stroke="{c}" stroke-opacity=".52" fill="none"/>
 <rect class="shine" y="3" width="140" height="2" fill="url(#flare)"/>
-{motes}{edges}{badge(i,85 if wide else 54,mid,.94 if wide else .67)}{text}
+{motes}{edges}{badge(i,85 if wide else 59,mid,.94 if wide else .67)}{text}
 <path d="M{w-40} {mid}l9 -12 9 12-9 12Z" fill="{c}" class="glint" opacity=".8" visibility="{'visible' if wide else 'hidden'}"/>
 </svg>''')
 
@@ -145,18 +145,18 @@ for i,(title,sub,icon) in enumerate([
     ('Retail calibration','Reuse an active stat calculation.',3),
     ('Production release','Rust gear selection for Retail and Forever.',8)]):
     c=gold if i%2==0 else ice
-    s=mark(60,60,icon,c)+label(112,50,title,38,ivory,'start',True)+label(112,94,sub,29,c,'start')
-    s+=f'<path d="M923 72L945 50H926M945 50V69" fill="none" stroke="{c}" stroke-width="3"/>'
-    draw('entry'+str(i),1000,120,s,title,c)
+    s=mark(72,77,icon,c)+label(132,65,title,38,ivory,'start',True)+label(132,113,sub,29,c,'start')
+    s+=f'<path d="M910 89L932 67H913M932 67V86" fill="none" stroke="{c}" stroke-width="3"/>'
+    draw('entry'+str(i),1000,154,s,title,c)
 
 # Reserve the same breathing room above and below each row on GitHub.
 for file in folder.glob('*.svg'):
-    if file.stem in ('anduin','illidan'):
+    if file.stem in ('anduin','illidan','rule'):
         continue
     import re
     content=file.read_text()
     def pad(m):
         w,h=map(int,m.groups())
-        gap=6 if w==480 else 7
+        gap=14 if w==480 else 18
         return f'width="{w}" height="{h+gap*2}" viewBox="0 -{gap} {w} {h+2*gap}"'
     file.write_text(re.sub(r'width="(\d+)" height="(\d+)" viewBox="0 0 \d+ \d+"',pad,content,count=1))
