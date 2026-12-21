@@ -1,12 +1,12 @@
 <div align="center">
 <a href="https://wowarcana.com/"><img src="art/harvest.svg" width="100%" align="middle" alt="Shpuntyara • Gildra / WowArcana"></a><br>
-<img src="art/ui/intro.svg?v=spacing2" width="100%" align="middle" alt="I build gear optimizers for World of Warcraft. Combat simulation, backend services and deployment automation."><br>
+<img src="art/ui/gearcraft.svg" width="100%" align="middle" alt="I build gear optimizers for World of Warcraft. Combat simulation, backend services and deployment automation."><br>
 <a href="https://wowarcana.com/wow/auction"><img align="middle" width="48%" src="art/sun-crown.svg" alt="Open the Retail auction"></a> <a href="https://wowarcana.com/wow/forever/auction"><img align="middle" width="48%" src="art/soulglass.svg" alt="Open the Forever auction"></a>
 <br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
 
 <div align="center">
 <a href="https://github.com/Gildra-Foundation/Gildra"><img src="art/foundry.svg" width="100%" align="middle" alt="Engine room"></a><br>
-<a href="https://github.com/Gildra-Foundation/Gildra"><img align="middle" src="https://raw.githubusercontent.com/Shpuntyara/Shpuntyara/1de6ed2320eccc79078f8d812491b8d971c74766/art/ui/source.svg" width="31%" alt="Gildra"></a> <a href="https://github.com/Gildra-Foundation/Server"><img align="middle" src="https://raw.githubusercontent.com/Shpuntyara/Shpuntyara/1de6ed2320eccc79078f8d812491b8d971c74766/art/ui/infra.svg" width="31%" alt="Infrastructure"></a> <a href="https://github.com/Manacost-Labs/devops-skill"><img align="middle" src="https://raw.githubusercontent.com/Shpuntyara/Shpuntyara/1de6ed2320eccc79078f8d812491b8d971c74766/art/ui/ops.svg" width="31%" alt="DevOps"></a>
+<a href="https://github.com/Gildra-Foundation/Gildra"><img align="middle" src="art/ui/auction.svg" width="31%" alt="Gildra"></a> <a href="https://github.com/Gildra-Foundation/Server"><img align="middle" src="art/ui/deeprun.svg" width="31%" alt="Infrastructure"></a> <a href="https://github.com/Manacost-Labs/devops-skill"><img align="middle" src="art/ui/maintenance.svg" width="31%" alt="DevOps"></a>
 <br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
 
 <div align="center">
