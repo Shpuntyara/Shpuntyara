@@ -1,3 +1,4 @@
+from profile_art import GOLD, ICE, IVORY, METAL, beam, report, rule, text
 from chronicle import panel, label as t, gold, ice, ivory
 
 icons = [
@@ -24,15 +25,41 @@ def seal(x,y,i,c,delay=0,scale=1):
     <g class="spark" style="animation-delay:-{delay}s"><circle r="30" fill="{c}" opacity=".13" stroke="none"/></g>
     <path d="{icons[i]}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></g>'''
 
-s=t(500,49,'THE GEAR SEARCH',29,ivory,serif=True,spacing=5)+t(500,83,'Forever   /   Fury Warrior   /   10,000 gold   /   Quick search',21,gold)
-for d,c in [('M130 178 C243 178 215 271 333 271',gold),('M130 362 C243 362 215 271 333 271',ice),('M333 271H606',gold),('M606 271 C738 271 685 178 837 178',gold),('M606 271 C738 271 685 362 837 362',ice)]:
-    s+=f'<g fill="none" stroke="{c}"><path d="{d}" opacity=".12" stroke-width="9"/><path d="{d}" opacity=".55" stroke-width="2"/><path class="flow" d="{d}" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 76"/></g>'
-for i,(x,y,a,b,c) in enumerate([(130,178,'Character','415.39 DPS',gold),(130,362,'Auction','236,858 listings',ice),(333,271,'Rust selection','72 builds visited',gold),(606,271,'Combat tests','48 builds scored',ice),(837,178,'Highest DPS','421.11 DPS',gold),(837,362,'Best value','417.91 DPS',ice)]):
-    s+=seal(x,y,i,c,i*.6,1.12)+t(x,y+76,a,26,ivory,serif=True)+t(x,y+105,b,21,c)
-s+=t(333,190,'Budget &amp; gear rules',20,gold)+t(606,190,'ForeverSims',20,ice)
-s+=t(837,310,'29g 99s 99c',19,ivory)+t(837,494,'3g 22s 98c',19,ivory)
-s+=t(46,513,'EU 111    ·    20 DEC 2026    ·    DEV',16,gold,'start',spacing=2)
-panel('search',542,'How a Fury Warrior gets two recommendations',s)
+def gear_search():
+    s = text(47,57,'FOREVER   /   FURY WARRIOR',17,GOLD,'start',2.8)
+    s += text(44,118,'The Gear Search',52,METAL,'start')
+    s += text(48,162,'10,000 gold   ·   Quick search',23,IVORY,'start')
+    s += rule(215,187,344)
+    s += text(48,224,'EU 111   ·   20 DEC 2026   ·   DEV',16,GOLD,'start',1.7)
+    # The upper and lower input paths converge for selection, then split by goal.
+    routes = [('M201 321C258 321 241 373 292 373',GOLD,0),
+              ('M201 425C258 425 241 373 292 373',ICE,0),
+              ('M465 373H542',GOLD,2),
+              ('M705 373C754 373 737 321 780 321',GOLD,4),
+              ('M705 373C754 373 737 425 780 425',ICE,4)]
+    for path,color,delay in routes:
+        s += f'<path d="{path}" stroke="{color}" stroke-width="1.7" opacity=".62" fill="none"/>'
+        s += beam(path,color,6,delay,'stage')
+    for x,y,title,value,color in [
+        (115,315,'Character','415.39 DPS',GOLD),
+        (115,419,'Auction','236,858 listings',ICE),
+        (378,367,'Rust selection','72 builds visited',GOLD),
+        (624,367,'Combat tests','48 builds scored',ICE),
+        (875,308,'Highest DPS','421.11 DPS',GOLD),
+        (875,412,'Best value','417.91 DPS',ICE)]:
+        s += text(x,y,title,24,IVORY)+text(x,y+30,value,21,color)
+    s += text(378,322,'Budget &amp; gear rules',17,GOLD)
+    s += text(624,322,'ForeverSims',17,ICE)
+    s += text(875,363,'29g 99s 99c',18,IVORY)+text(875,467,'3g 22s 98c',18,IVORY)
+    effects = """
+    <ellipse cx="612" cy="183" rx="33" ry="40" class="pulse" opacity=".18" color="#ff3921" fill="url(#spark)"/>
+    <ellipse cx="648" cy="284" rx="29" ry="15" class="pulse" style="animation-delay:-2.5s" opacity=".16" color="#50deff" fill="url(#spark)"/>
+    """
+    report('search','auction',504,'How a Fury Warrior gets two recommendations',s,effects)
+
+
+gear_search()
+
 
 s=t(46,49,'COMBAT BENCHMARK',24,gold,'start',True,3)+t(953,48,'Forever   /   Fury   /   17 slots',20,ivory,'end')
 s+=t(46,99,'3,032 fewer fights per search',36,ivory,'start',True)+t(46,133,'Equivalent necklaces share combat results. Prices stay separate.',21,ice,'start')

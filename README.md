@@ -10,11 +10,11 @@
 <br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
 
 <div align="center">
-<a href="https://github.com/Gildra-Foundation/Gildra/commits/dev/"><img src="art/chronicle.svg?v=loop4" width="100%" align="middle" alt="My commits on Gildra dev over the last 90 complete days, including merges"></a>
+<a href="https://github.com/Gildra-Foundation/Gildra/commits/dev/"><img src="art/chronicle.svg?v=bronze1" width="100%" align="middle" alt="My commits on Gildra dev over the last 90 complete days, including merges"></a>
 <br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
 
 <div align="center">
-<a href="https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-closeout.md"><img src="art/search.svg" width="100%" align="middle" alt="A Fury warrior and 236,858 listings feed a budget-aware search. The engine visits 72 builds and scores 48 for damage and value."></a>
+<a href="https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-closeout.md"><img src="art/search.svg?v=ruby1" width="100%" align="middle" alt="A Fury warrior and 236,858 listings feed a budget-aware search. The engine visits 72 builds and scores 48 for damage and value."></a>
 <br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
 
 <div align="center">

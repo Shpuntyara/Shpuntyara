@@ -9,6 +9,8 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from profile_art import GOLD, ICE, IVORY, METAL, beam, report, rule, text
+
 ZONE = ZoneInfo("Europe/Warsaw")
 end = datetime.now(ZONE).date()
 start = end - timedelta(days=90)
@@ -88,17 +90,26 @@ def activity(rows):
             merges += parents > 1
     days = [start + timedelta(days=i) for i in range(90)]
     values = [counts[day] for day in days]
+    render_history(values, merges, start)
+    print(sum(values),len(counts),max(values),merges)
+
+
+def render_history(values, merges, first):
+    days = [first + timedelta(days=i) for i in range(90)]
     peak = max(values)
-    last = days[-1]
-    s = label(44,49,'DEVELOPMENT CHRONICLE',23,gold,'start',True,3)
-    s += label(956,48,f'Gildra / dev   ·   {start:%d %b} – {last:%d %b %Y}',19,ivory,'end')
-    for i,(val,key) in enumerate([(f'{sum(values):,}','Commits'),(len(counts),'Active days'),(peak,'Peak day'),(merges,'Merges included')]):
-        x = 155 + i*230
-        s += label(x,113,val,47,ivory,serif=True)+label(x,143,key,20,ice)
-        if i:
-            s += f'<path d="M{x-115} 79v57" stroke="#a57e4f" opacity=".6"/>'
-    s += label(45,193,'Commits per day',19,gold,'start')
-    s += label(955,193,'Shpuntyara   /   Warsaw time',18,gold,'end')
+    s = text(49,54,'GILDRA   /   DEV',18,GOLD,'start',4)
+    s += text(46,102,'Development Chronicle',41,METAL,'start')
+    s += text(49,139,f'{first:%d %b} – {days[-1]:%d %b %Y}',21,IVORY,'start')
+    s += rule(258,161,430)
+    metrics = [(f'{sum(values):,}','Commits'),(sum(n>0 for n in values),'Active days'),
+               (peak,'Peak day'),(merges,'Merges included')]
+    for i,(val,key) in enumerate(metrics):
+        x = 89+i*124
+        s += text(x,221,val,42,METAL)+text(x,253,key,17,IVORY)
+    s += '<g transform="translate(0 108)">'
+    s += text(45,193,'Commits per day',22,GOLD,'start')
+    s += text(955,193,'Shpuntyara   /   Warsaw time',18,IVORY,'end')
+
     for y in (213,265,317):
         s += f'<path d="M45 {y}h910" stroke="#dbc8a3" opacity=".2" stroke-dasharray="3 5"/>'
     path=''
@@ -119,8 +130,12 @@ def activity(rows):
     for i,(c,t) in enumerate(zip(['#373338','#79532e','#d29a4a','#ffce83',ice],['0','1–9','10–29','30–99','100+'])):
         x=464+i*104
         s+=f'<rect x="{x}" y="400" width="13" height="13" fill="{c}"/>'+label(x+21,413,t,16,ivory,'start')
-    panel('chronicle',440,'Gildra dev · 90 complete days of commits by Shpuntyara',s)
-    print(sum(values),len(counts),peak,merges)
+    s += beam(path,'#fff5bf',12) + '</g>'
+    effects = """
+    <path d="M590.4 199V232" stroke="#fffad4" stroke-width="2" class="sand" stroke-dasharray="3 4"/>
+    <ellipse cx="590" cy="233" rx="31" ry="14" class="pulse" color="#ffae24" fill="url(#spark)" opacity=".32"/>
+    """
+    report('chronicle','time',548,'Gildra dev · 90 complete days of commits by Shpuntyara',s,effects)
 
 
 if __name__ == '__main__':
