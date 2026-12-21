@@ -9,7 +9,8 @@
 @media (prefers-reduced-motion:no-preference){
 .spark{animation:pulse 3s ease-in-out infinite alternate}
 .flow{animation:move 5s linear infinite}
-.trace{animation:draw 2s ease-out both}
+.trace{animation:draw 2s ease-out both,highlight 5s ease-in-out infinite}
+@keyframes highlight{0%,100%{stroke-opacity:1}50%{stroke-opacity:.64}}
 .gear{animation:turn 30s linear infinite}
 @keyframes pulse{to{opacity:.32}} @keyframes move{to{stroke-dashoffset:-240}}
 @keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
