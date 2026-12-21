@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-from profile_art import GOLD, ICE, IVORY, METAL, beam, report, rule, text
+from profile_art import GOLD, ICE, IVORY, METAL, report, rule, text
 
 ZONE = ZoneInfo("Europe/Warsaw")
 end = datetime.now(ZONE).date()
@@ -105,33 +105,55 @@ def render_history(values, merges, first):
     for i,(val,key) in enumerate(metrics):
         x = 230+i*180
         s += text(x,178,val,44,METAL)+text(x,209,key,19,IVORY)
-    s += '<g transform="translate(0 67)">'
-    s += text(45,193,'Commits per day',22,GOLD,'start')
-    s += text(955,193,'Shpuntyara   /   Warsaw time',18,IVORY,'end')
-
-    for y in (213,265,317):
-        s += f'<path d="M45 {y}h910" stroke="#dbc8a3" opacity=".2" stroke-dasharray="3 5"/>'
-    path=''
-    for i,n in enumerate(values):
-        x=45+910*i/89
-        y=317-104*n/max(peak,1)
-        if i:
-            path+=f' C{x-5:.1f} {prev:.1f} {x-5:.1f} {y:.1f} {x:.1f} {y:.1f}'
-        prev=y
-    path = f'M45 {317-104*values[0]/max(peak,1):.1f}' + path
-    s += f'<path d="{path} V317 H45Z" fill="url(#area)"/><path class="trace" pathLength="1" d="{path}" fill="none" stroke="#ffca78" stroke-width="2.6"/>'
-    for i in (0,22,44,66,89):
-        s+=label(round(45+910*i/89),344,days[i].strftime('%d %b'),17,ivory,'start' if i==0 else 'end' if i==89 else 'middle')
-    for i,n in enumerate(values):
-        color = ['#373338','#79532e','#d29a4a','#ffce83',ice][sum(n>=v for v in (1,10,30,100))]
-        s+=f'<rect x="{45+10.12*i:.1f}" y="363" width="8" height="19" rx="1" fill="{color}"/>'
-    s += label(45,414,'Daily activity',18,ivory,'start')
-    for i,(c,t) in enumerate(zip(['#373338','#79532e','#d29a4a','#ffce83',ice],['0','1–9','10–29','30–99','100+'])):
-        x=464+i*104
-        s+=f'<rect x="{x}" y="400" width="13" height="13" fill="{c}"/>'+label(x+21,413,t,16,ivory,'start')
-    s += beam(path,'#fff5bf',12) + '</g>'
-    effects = '<ellipse cx="914" cy="199" rx="39" ry="17" class="pulse" color="#ffaf47" fill="url(#spark)" opacity=".15"/>'
-    report('chronicle','time',509,'Gildra dev · 90 complete days of commits by Shpuntyara',s,effects)
+    for x in (320,500,680):
+        s += f'<path d="M{x} 147v60" stroke="{GOLD}" opacity=".28"/>'
+    s += '<rect x="29" y="226" width="942" height="295" rx="8" fill="#060510" opacity=".56"/>'
+    s += text(51,255,'Commits per day',22,GOLD,'start')
+    s += text(949,255,'Shpuntyara   /   Warsaw time',17,IVORY,'end')
+    left, right, bottom, span = 91, 943, 405, 116
+    step = (right-left)/(len(values)-1)
+    scale = max(1,peak)
+    unit = 10 ** max(0,len(str(scale))-1)
+    tick = next(v for v in (max(1,unit//2),unit,2*unit,5*unit) if scale/v <= 4)
+    for n in range(0,scale+1,tick):
+        y = bottom-span*n/scale
+        s += text(left-13,y+5,n,15,'#decfb8','end',sans=True)
+        s += f'<path d="M{left} {y}H{right}" stroke="#edd4ae" opacity=".26" stroke-dasharray="3 5"/>'
+    points = [(left+step*i,bottom-span*n/scale) for i,n in enumerate(values)]
+    path = f'M{left} {points[0][1]:.2f}'
+    for (x0,y0),(x,y) in zip(points,points[1:]):
+        mid = (x0+x)/2
+        path += f' C{mid:.2f} {y0:.2f} {mid:.2f} {y:.2f} {x:.2f} {y:.2f}'
+    s += f'''<path d="{path} V{bottom} H{left}Z" fill="url(#area)"/>
+    <defs><path id="curve" d="{path}" fill="none"/></defs>
+    <use xlink:href="#curve" stroke="#ffd387" stroke-width="2.5"/>'''
+    colors = ['#41404a','#93613d','#d29a4a','#ffce83',ICE]
+    for i,((x,y),n) in enumerate(zip(points,values)):
+        color = colors[sum(n>=v for v in (1,10,30,100))]
+        s += f'<rect x="{x-3.8:.2f}" y="448" width="7.6" height="18" rx="1" fill="{color}"/>'
+        if i in (0,22,44,66,89):
+            s += text(x,432,days[i].strftime('%d %b'),16,IVORY,'end' if i==89 else 'middle',sans=True)
+    # A shared moving window links the same date on the curve and the activity strip.
+    s += f'''<clipPath id="scan"><rect class="scan" x="{left-10}" y="280" width="20" height="132"/></clipPath>
+    <g class="motion">
+    <g class="scan"><path d="M{left} 287V405M{left} 448V466" stroke="#ffe0a4" stroke-width="2"/>
+    <rect x="{left-18}" y="289" width="36" height="116" fill="url(#ray)"/></g>
+    <g clip-path="url(#scan)"><use xlink:href="#curve" stroke="#ffaf33" stroke-width="11" filter="url(#glow)"/><use xlink:href="#curve" stroke="#fff9cd" stroke-width="4"/></g></g>'''
+    if peak:
+        index = values.index(peak)
+        x,y = points[index]
+        side = -1 if x>500 else 1
+        s += f'''<path d="M{x} {y}V405M{x} 448V466" stroke="{GOLD}" stroke-dasharray="3 4" opacity=".8"/>
+        <circle cx="{x}" cy="{y}" r="16" color="#ffac46" fill="url(#spark)" class="pulse"/>
+        <path d="M{x} {y-6}l6 6 -6 6 -6 -6Z" fill="#fff3c4" stroke="#cf842d"/>
+        <path d="M{x+side*6} {y-4}l{side*12} -9h{side*14}" stroke="{GOLD}"/>'''
+        s += text(x+side*40,y-8,f'{days[index]:%d %b}  ·  {peak:,}',17,GOLD,'end' if side<0 else 'start',sans=True)
+    s += text(51,501,'Daily activity',18,IVORY,'start')
+    for i,(color,caption) in enumerate(zip(colors,['0','1–9','10–29','30–99','100+'])):
+        x=449+i*104
+        s += f'<rect x="{x}" y="488" width="13" height="13" fill="{color}"/>'+text(x+21,501,caption,16,IVORY,'start',sans=True)
+    effects = '<ellipse cx="951" cy="212" rx="39" ry="17" class="pulse" color="#ffaf47" fill="url(#spark)" opacity=".15"/>'
+    report('chronicle','time',545,'Gildra dev · 90 complete days of commits by Shpuntyara',s,effects)
 
 
 if __name__ == '__main__':

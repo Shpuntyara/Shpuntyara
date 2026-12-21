@@ -1,4 +1,4 @@
-from profile_art import GOLD, ICE, IVORY, METAL, beam, report, rule, text
+from profile_art import GOLD, ICE, IVORY, METAL, report, rule, text
 from chronicle import panel, label as t, gold, ice, ivory
 
 icons = [
@@ -25,38 +25,61 @@ def seal(x,y,i,c,delay=0,scale=1):
     <g class="spark" style="animation-delay:-{delay}s"><circle r="30" fill="{c}" opacity=".13" stroke="none"/></g>
     <path d="{icons[i]}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></g>'''
 
+def route(path, color, delay):
+    # Every branch has a normalized length, so paired pulses arrive together.
+    s = f'<g fill="none" stroke-linecap="round" stroke="{color}">'
+    s += f'<path d="{path}" stroke="#07070c" opacity=".8" stroke-width="7"/>'
+    s += f'<path d="{path}" stroke-width="2.1" opacity=".82"/>'
+    for width, length, tint, alpha in [(12,9,color,.24),(5,13,color,.9),(3,7,'#fffbea',1)]:
+        s += f'''<path d="{path}" class="stage" pathLength="100" opacity="0"
+            stroke="{tint}" stroke-width="{width}" stroke-dasharray="{length} 130"
+            style="animation-delay:{delay}s;--strength:{alpha}"/>'''
+    return s + '</g>'
+
+
+def node(x, y, width, title, value, note, color, delay):
+    r = width//2
+    h = 57 if note else 45
+    edge = f'M{-r+10} {-h}H{r-10}l10 10V{h-10}l-10 10H{-r+10}l-10 -10V{-h+10}Z'
+    s = f'''<g transform="translate({x} {y})">
+    <path d="{edge}" fill="url(#ink)" stroke="{color}" stroke-opacity=".52"/>
+    <path d="{edge}" fill="none" stroke="{color}" stroke-width="2" opacity="0" class="wake" style="animation-delay:{delay}s"/>
+    <path d="M-55 {-h}l55 -2 55 2 -55 2Z" fill="{color}"/>'''
+    s += text(0, -19 if note else -6, title, 23, IVORY)
+    s += text(0, 11 if note else 24, value, 22, color)
+    if note:
+        s += text(0,38,note,16,IVORY,sans=True)
+    return s + '</g>'
+
+
 def gear_search():
-    s = text(500,72,'The Gear Search',47,METAL)
-    s += text(500,112,'Forever   /   Fury Warrior   /   10,000 gold   /   Quick search',21,IVORY)
-    s += rule(500,141,460)
-    s += text(500,456,'EU 111    ·    20 DEC 2026    ·    DEV',16,GOLD,'middle',2.4)
-    s += '<g transform="translate(0 -79)">'
-    # The upper and lower input paths converge for selection, then split by goal.
-    routes = [('M201 321C258 321 241 373 292 373',GOLD,0),
-              ('M201 425C258 425 241 373 292 373',ICE,0),
-              ('M465 373H542',GOLD,2),
-              ('M705 373C754 373 737 321 780 321',GOLD,4),
-              ('M705 373C754 373 737 425 780 425',ICE,4)]
-    for path,color,delay in routes:
-        s += f'<path d="{path}" stroke="{color}" stroke-width="1.7" opacity=".62" fill="none"/>'
-        s += beam(path,color,6,delay,'stage')
-    for x,y,title,value,color in [
-        (115,315,'Character','415.39 DPS',GOLD),
-        (115,419,'Auction','236,858 listings',ICE),
-        (378,367,'Rust selection','72 builds visited',GOLD),
-        (624,367,'Combat tests','48 builds scored',ICE),
-        (875,308,'Highest DPS','421.11 DPS',GOLD),
-        (875,412,'Best value','417.91 DPS',ICE)]:
-        s += text(x,y,title,24,IVORY)+text(x,y+30,value,21,color)
-    s += text(378,322,'Budget &amp; gear rules',17,GOLD)
-    s += text(624,322,'ForeverSims',17,ICE)
-    s += text(875,363,'29g 99s 99c',18,IVORY)+text(875,467,'3g 22s 98c',18,IVORY)
-    s += '</g>'
+    s = text(500,67,'The Gear Search',45,METAL)
+    s += text(500,106,'Forever   /   Fury Warrior   /   10,000 gold   /   Quick search',21,IVORY)
+    s += rule(500,132,460)
+    for path,color,delay in [
+        ('M211 218C249 218 240 284 286 284',GOLD,0),
+        ('M211 380C249 380 240 314 286 314',ICE,0),
+        ('M470 299H530',GOLD,2),
+        ('M714 284C760 284 751 218 789 218',GOLD,4),
+        ('M714 314C760 314 751 380 789 380',ICE,4)]:
+        s += route(path,color,delay)
+    for x,y,color in [(286,284,GOLD),(286,314,ICE),(530,299,GOLD),(789,218,GOLD),(789,380,ICE)]:
+        s += f'<path transform="translate({x-4} {y})" d="M0 0L-12 -7 -9 0 -12 7Z" fill="{color}" stroke="#101016"/>'
+    for args in [
+        (121,218,180,'Character','415.39 DPS','',GOLD,0),
+        (121,380,180,'Auction','236,858 listings','',ICE,0),
+        (378,299,184,'Rust selection','72 builds visited','Budget &amp; gear rules',GOLD,1.7),
+        (622,299,184,'Combat tests','48 builds scored','ForeverSims',ICE,3.7),
+        (879,218,180,'Highest DPS','421.11 DPS','29g 99s 99c',GOLD,5.7),
+        (879,380,180,'Best value','417.91 DPS','3g 22s 98c',ICE,5.7)]:
+        s += node(*args)
+    s += text(500,471,'EU 111    ·    20 DEC 2026    ·    DEV',16,GOLD,'middle',2.4)
+
     effects = '''
-    <circle cx="32" cy="302" r="44" class="pulse" opacity=".25" color="#ffa935" fill="url(#spark)"/>
-    <circle cx="952" cy="300" r="42" class="pulse" style="animation-delay:-2.3s" opacity=".25" color="#ffb449" fill="url(#spark)"/>
+    <circle cx="29" cy="311" r="44" class="pulse" opacity=".25" color="#ffa935" fill="url(#spark)"/>
+    <circle cx="956" cy="307" r="42" class="pulse" style="animation-delay:-2.3s" opacity=".25" color="#ffb449" fill="url(#spark)"/>
     '''
-    report('search','auction',490,'How a Fury Warrior gets two recommendations',s,effects)
+    report('search','auction',505,'How a Fury Warrior gets two recommendations',s,effects)
 
 
 
