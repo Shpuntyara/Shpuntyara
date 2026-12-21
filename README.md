@@ -18,17 +18,17 @@
 <br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
 
 <div align="center">
-<img src="art/gear/inspect.svg" width="100%" align="middle" alt="Fury Warrior · Inspect a build"><br>
-<a href="https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-closeout.md"><img src="art/gear/compare.svg" width="100%" align="middle" alt="Quick search tests a shortlist. Starting at 415.39 DPS, the Vermilion Necklace gives 421.11 DPS. The Quicksilver Pendant and Engraved Pauldrons give 417.91 DPS and 4.1 times the gain per gold. View measurements."></a>
+<img src="https://raw.githubusercontent.com/Shpuntyara/Shpuntyara/b8fa53c08e6e95015d0b8eca31d2a35de6e6641e/art/gear/inspect.svg" width="100%" align="middle" alt="Fury Warrior · Inspect a build"><br>
+<a href="https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-closeout.md"><img src="https://raw.githubusercontent.com/Shpuntyara/Shpuntyara/b8fa53c08e6e95015d0b8eca31d2a35de6e6641e/art/gear/compare.svg" width="100%" align="middle" alt="Quick search tests a shortlist. Starting at 415.39 DPS, the Vermilion Necklace gives 421.11 DPS. The Quicksilver Pendant and Engraved Pauldrons give 417.91 DPS and 4.1 times the gain per gold. View measurements."></a>
 <br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
 
 <div align="center">
-<a href="https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-forever.md"><img src="art/gear/combat.svg" width="100%" align="middle" alt="Reusing fights for equivalent necklaces saved 3,032 fights per search in a fixed Forever test"></a><br>
-<a href="https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-forever.md"><img align="middle" src="art/gear/bench.svg" width="48%" alt="Benchmark details"></a> <a href="https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/scripts/auction-combat/prune/certificate.md"><img align="middle" src="art/gear/rules.svg" width="48%" alt="When two items can share a simulation"></a>
+<a href="https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-forever.md"><img src="https://raw.githubusercontent.com/Shpuntyara/Shpuntyara/b8fa53c08e6e95015d0b8eca31d2a35de6e6641e/art/gear/combat.svg" width="100%" align="middle" alt="Reusing fights for equivalent necklaces saved 3,032 fights per search in a fixed Forever test"></a><br>
+<a href="https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-forever.md"><img align="middle" src="https://raw.githubusercontent.com/Shpuntyara/Shpuntyara/b8fa53c08e6e95015d0b8eca31d2a35de6e6641e/art/gear/bench.svg" width="48%" alt="Benchmark details"></a> <a href="https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/scripts/auction-combat/prune/certificate.md"><img align="middle" src="https://raw.githubusercontent.com/Shpuntyara/Shpuntyara/b8fa53c08e6e95015d0b8eca31d2a35de6e6641e/art/gear/rules.svg" width="48%" alt="When two items can share a simulation"></a>
 <br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
 
 <div align="center">
-<img src="art/gear/standards.svg" width="100%" align="middle" alt="Arsenal — Rust, Go, Python, TypeScript, PostgreSQL, Docker, Linux and CI/CD">
+<img src="https://raw.githubusercontent.com/Shpuntyara/Shpuntyara/b8fa53c08e6e95015d0b8eca31d2a35de6e6641e/art/gear/standards.svg" width="100%" align="middle" alt="Arsenal — Rust, Go, Python, TypeScript, PostgreSQL, Docker, Linux and CI/CD">
 <br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
 
 <div align="center">
