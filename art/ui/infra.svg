@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="78" viewBox="0 0 480 78">
+<title>Infrastructure </title>
+<defs><linearGradient id="stone" x2="1" y2=".2"><stop stop-color="#114043"/><stop offset=".48" stop-color="#161518"/><stop offset="1" stop-color="#0b2226"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#79dfd4"/><stop offset=".5" stop-color="#735741"/><stop offset="1" stop-color="#79dfd4"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#79dfd4" stop-opacity=".24"/><stop offset="1" stop-color="#79dfd4" stop-opacity="0"/></radialGradient>
+<style>@media (prefers-reduced-motion:no-preference){.lit{animation:shine 3s ease-in-out infinite alternate}@keyframes shine{to{opacity:.38}}}</style></defs>
+<rect width="480" height="78" fill="url(#stone)"/>
+<rect x="3" y="3" width="474" height="72" stroke="url(#edge)" fill="none"/>
+<g transform="translate(0 39.0) scale(1 1)" fill="#79dfd4"><path d="M3 -22L11 0 3 22 6 0ZM14 -6L18 0 14 6 10 0Z"/><path d="M0 -18 L25 -32.0 H65 M0 18 L25 32.0 H65" fill="none" stroke="#79dfd4" opacity=".5"/></g><g transform="translate(480 39.0) scale(-1 1)" fill="#79dfd4"><path d="M3 -22L11 0 3 22 6 0ZM14 -6L18 0 14 6 10 0Z"/><path d="M0 -18 L25 -32.0 H65 M0 18 L25 32.0 H65" fill="none" stroke="#79dfd4" opacity=".5"/></g><g transform="translate(57 39)"><circle r="42" fill="url(#light)" class="lit"/><path stroke="#79dfd4" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-17 14V-14H17V14ZM-17 0H17M-11 -7H-6M-11 7H-6"/></g><text x="87" y="48" text-anchor="start" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="28" letter-spacing="1">Infrastructure</text><path transform="translate(431 39)" d="M-6 6L6 -6M-5 -6H6V5" fill="none" stroke="#79dfd4" stroke-width="2.6"/></svg>
