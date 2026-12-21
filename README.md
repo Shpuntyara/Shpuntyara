@@ -13,7 +13,7 @@
 [![A Fury warrior and 236,858 listings feed a budget-aware search. The engine visits 72 builds and scores 48 for damage and value.](art/search.svg)](https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-closeout.md)
 
 <details>
-<summary><a name="tab-inspect"><img src="art/ui/inspect.svg" width="93%" alt="Inspect a build · Fury Warrior, 10,000 gold"></a></summary>
+<summary><a name="tab-inspect"><img src="art/ui/inspect.svg" width="93%" align="middle" alt="Inspect a build · Fury Warrior, 10,000 gold"></a></summary>
 
 [![Quick search tests a shortlist. Starting at 415.39 DPS, the Vermilion Necklace gives 421.11 DPS. The Quicksilver Pendant and Engraved Pauldrons give 417.91 DPS and 4.1 times the gain per gold. View measurements.](art/ui/comparison.svg)](https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-closeout.md)
 
@@ -26,7 +26,7 @@
 ![Arsenal — Rust, Go, Python, TypeScript, PostgreSQL, Docker, Linux and CI/CD](art/arsenal.svg)
 
 <details>
-<summary><a name="tab-forge"><img src="art/ui/forge.svg" width="93%" alt="From the forge · Selected work on 20 Dec 2026"></a></summary>
+<summary><a name="tab-forge"><img src="art/ui/forge.svg" width="93%" align="middle" alt="From the forge · Selected work on 20 Dec 2026"></a></summary>
 
 [![DEV verification — Checked that both recommendations survived the upgrade.](art/ui/entry0.svg)](https://github.com/Gildra-Foundation/Gildra/commit/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a)
 
@@ -41,7 +41,7 @@
 </details>
 
 <details>
-<summary><a name="tab-log"><img src="art/ui/log.svg" width="93%" alt="Commit log · Dev, production and Windows"></a></summary>
+<summary><a name="tab-log"><img src="art/ui/log.svg" width="93%" align="middle" alt="Commit log · Dev, production and Windows"></a></summary>
 
 <p align="center"><a href="https://github.com/Gildra-Foundation/Gildra/commits/dev/?author=Shpuntyara"><img src="art/ui/mydev.svg" width="49%" alt="My work on dev"></a> <a href="https://github.com/Gildra-Foundation/Gildra/commits/master/?author=Shpuntyara"><img src="art/ui/myprod.svg" width="49%" alt="My work on master"></a></p>
 
@@ -50,7 +50,7 @@
 </details>
 
 <details>
-<summary><a name="tab-archive"><img src="art/ui/archive.svg" width="93%" alt="Archived experiments and branches"></a></summary>
+<summary><a name="tab-archive"><img src="art/ui/archive.svg" width="93%" align="middle" alt="Archived experiments and branches"></a></summary>
 
 <p align="center"><a href="https://github.com/Gildra-Foundation/Gildra/branches/all"><img src="art/ui/branches.svg" width="49%" alt="All branches"></a> <a href="https://github.com/Gildra-Foundation/Gildra/tags"><img src="art/ui/tags.svg" width="49%" alt="All tags"></a></p>
 

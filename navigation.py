@@ -39,25 +39,76 @@ def mark(x,y,index,tint):
     return f'<g transform="translate({x} {y})"><circle r="42" fill="url(#light)" class="lit"/><path stroke="{tint}" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none" d="{glyphs[index]}"/></g>'
 
 
+# Symmetric heraldry for the four disclosure controls.
+realms = [
+ ('#93e7ff','#123958','#0a1322','Icecrown','M0 -50L8 -26L6 10L0 19Z M5 3L17 -8L31 -9L41 -21L37 -3L19 6L9 16Z M2 22L8 16L4 34L0 44Z','M0 -44L3 -25L0 -16L3 -9L0 -4 M11 7L26 0L34 -7 M0 18L4 13L0 8'),
+ ('#ffe390','#65351b','#121e34','Stormwind','M1 -32L12 -28L29 -34L25 -16L34 -5L25 22L19 11L16 26L0 40L0 28L10 19L7 9L1 3Z M0 -37L0 -48L7 -39L16 -45L13 -35Z','M4 -18L21 -25L17 -15L26 -5L16 9L14 -4L4 -11L9 0L1 4M0 12L8 15L1 20M0 27L6 26'),
+ ('#baff88','#224936','#190f26','Black Temple','M5 10Q32 6 33 -20L31 -45L44 -26L45 -8Q38 17 11 19Z M0 -3L17 -11L24 -4L10 8L0 5Z M0 13L8 24L0 42Z','M15 12Q42 2 38 -25M23 7L29 12M31 -1L37 4M34 -12L42 -9M0 -19L6 -11L0 -4 M0 29L4 23'),
+ ('#dfbdff','#463359','#11152b','Darnassus','M0 37Q37 23 24 -20Q50 11 20 34L0 44Z M0 27L3 3L20 -11L17 2L8 9L14 17L6 14L0 30Z M0 -46L6 -30L0 -14Z M9 -19L15 -38L20 -30Z','M2 32Q28 22 29 0 M0 -14L5 -5L0 4M10 -12L18 -21')
+]
+
+
+def badge(i, x, y, scale):
+    c,_,_,_,shape,cut=realms[i]
+    half=f'<path d="{shape}" fill="url(#alloy)" stroke="{c}" stroke-width=".8"/><path d="{cut}" fill="none" stroke="#13131e" stroke-width="2.6"/>'
+    return f'''<g transform="translate({x} {y}) scale({scale})">
+<circle r="61" fill="url(#aura)"/><circle r="48" stroke="{c}" opacity=".28" fill="none"/>
+<g class="orbit"><circle r="53" stroke="{c}" opacity=".7" stroke-width="2" fill="none" stroke-dasharray="1 7 12 7"/></g>
+{half}<g transform="scale(-1 1)">{half}</g>
+<path d="M0 -10L5 0L0 10L-5 0Z" fill="{c}" class="glint"/><circle r="2" fill="white"/></g>'''
+
+
 def control(key,title,index,sub='',wide=False,tint=gold):
-    w = 1000 if wide else 480
-    h = 88 if wide else 78
-    s = mark(57,h//2,index,tint)
-    s += label(103 if wide else 87,55 if wide else 48,escape(title),32 if wide else 28,ivory,'start',True,1)
-    if sub:
-        s += label(905,53,escape(sub),22,tint,'end')
-    arrow='M-10 -4L0 6L10 -4' if wide else 'M-6 6L6 -6M-5 -6H6V5'
-    s+=f'<path transform="translate({w-49} {h//2})" d="{arrow}" fill="none" stroke="{tint}" stroke-width="2.6"/>'
-    draw(key,w,h,s,title+' '+sub,tint)
+    i={'inspect':0,'forge':1,'log':2,'archive':3,'source':1,'infra':0,'ops':2,
+       'bench':1,'rules':0,'mydev':2,'myprod':1,'dev':2,'prod':1,'windows':0}.get(key,index%4)
+    c,back,base,realm,_,_=realms[i]
+    w,h=(1000,122) if wide else (480,88)
+    mid=h//2
+    from random import Random
+    rand=Random(key)
+    motes=''
+    for j in range(28 if wide else 13):
+        px=rand.choice([rand.randrange(20,w//4),rand.randrange(3*w//4,w-20)])
+        py=rand.randrange(9,h-7)
+        motes+=f'<circle cx="{px}" cy="{py}" r="{rand.choice([.7,1,1.5,2])}" class="dust" style="animation-delay:-{rand.randrange(7)}s" fill="{c}" opacity=".48"/>'
+    edges=''
+    for dx,sx in [(0,1),(w,-1)]:
+        for dy,sy in [(0,1),(h,-1)]:
+            edges+=f'<g transform="translate({dx} {dy}) scale({sx} {sy})" fill="url(#alloy)"><path d="M1 39V1H74L39 6H21L6 21V32Z M8 8H16L8 16Z M11 24L25 10L50 10L28 13Z"/><path d="M3 32L9 40L3 47Z"/></g>'
+    text=label(165 if wide else 96,77 if wide else 54,title,44 if wide else (24 if len(title)>19 else 30),ivory,'start',True,1 if wide else 0)
+    if wide:
+        text+=label(925,53,realm.upper(),20,c,'end',True,4)+label(925,86,sub,23,ivory,'end')
+    else:
+        text+=f'<path d="M433 51L447 37H435M447 37V49" fill="none" stroke="{c}" stroke-width="2"/>'
+    (folder/(key+'.svg')).write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+<title>{title} · {realm}</title>
+<defs>
+<linearGradient id="stone" x2="1" y2=".22"><stop stop-color="{back}"/><stop offset=".37" stop-color="{base}"/><stop offset=".66" stop-color="#0e1018"/><stop offset="1" stop-color="{back}"/></linearGradient>
+<linearGradient id="alloy" x2=".28" y2="1"><stop stop-color="white"/><stop offset=".32" stop-color="{c}"/><stop offset=".56" stop-color="{back}"/><stop offset=".82" stop-color="{c}"/><stop offset="1" stop-color="#eee0bf"/></linearGradient>
+<radialGradient id="aura"><stop stop-color="{c}" stop-opacity=".5"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>
+<linearGradient id="flare"><stop stop-color="{c}" stop-opacity="0"/><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></linearGradient>
+<style>@media (prefers-reduced-motion:no-preference){{
+.orbit{{animation:turn {23+2*i}s linear infinite}} .glint{{animation:glow 2s ease-in-out infinite alternate}}
+.dust{{animation:drift {6+i}s linear infinite}} .shine{{animation:sweep {8+i}s ease-in-out infinite}}
+@keyframes turn{{to{{transform:rotate(360deg)}}}} @keyframes glow{{to{{opacity:.26}}}}
+@keyframes drift{{0%,100%{{opacity:0}} 50%{{opacity:.8}} to{{transform:translate(9px,{-26 if i else 24}px)}}}}
+@keyframes sweep{{0%,25%{{transform:translateX(-150px)}} 90%,100%{{transform:translateX({w}px)}}}}
+}}</style></defs>
+<rect width="{w}" height="{h}" fill="url(#stone)"/>
+<rect x="4" y="4" width="{w-8}" height="{h-8}" stroke="{c}" stroke-opacity=".52" fill="none"/>
+<rect class="shine" y="3" width="140" height="2" fill="url(#flare)"/>
+{motes}{edges}{badge(i,85 if wide else 54,mid,.94 if wide else .67)}{text}
+<path d="M{w-40} {mid}l9 -12 9 12-9 12Z" fill="{c}" class="glint" opacity=".8" visibility="{'visible' if wide else 'hidden'}"/>
+</svg>''')
 
 
 for i,(k,title) in enumerate([('source','Gildra'),('infra','Infrastructure'),('ops','DevOps')]):
     control(k,title,i,tint=ice if i==1 else gold)
 for k,title,ico,sub,c in [
     ('inspect','Inspect a build',3,'Fury Warrior   /   10,000 gold',ice),
-    ('forge','From the forge',8,'5 selected commits   /   20 Dec 2026',gold),
-    ('log','Commit log',4,'Development   /   Production   /   Windows',ice),
-    ('archive','Archive',5,'Experiments   /   Branches   /   Tags',gold)]:
+    ('forge','From the forge',8,'5 commits   /   20 Dec 2026',gold),
+    ('log','Commit log',4,'Dev   /   Prod   /   Windows',ice),
+    ('archive','Archive',5,'Experiments   /   Tags',gold)]:
     control(k,title,ico,sub,True,c)
 for i,(k,title,ico) in enumerate([
     ('bench','Benchmark report',6),('rules','Simulation rules',7),
