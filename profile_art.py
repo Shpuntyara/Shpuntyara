@@ -19,6 +19,11 @@ def rule(x, y, width, color=GOLD):
     <path d="M-{width/2} 0L-14 -1 0 -5 14 -1 {width/2} 0 14 1 0 5 -14 1Z"/></g>'''
 
 
+def illustration(asset,x,y,width,height):
+    data = b64encode(Path('art/scenes',asset+'.png').read_bytes()).decode('ascii')
+    return f'<image x="{x}" y="{y}" width="{width}" height="{height}" preserveAspectRatio="none" xlink:href="data:image/png;base64,{data}"/>'
+
+
 def report(name, scene, height, title, body, effects):
     jpg = b64encode(Path('art/scenes', scene+'.jpg').read_bytes()).decode('ascii')
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -29,13 +34,13 @@ def report(name, scene, height, title, body, effects):
 <linearGradient id="fade" x2="0" y2="1">
 <stop stop-color="#060811" stop-opacity=".30"/><stop offset=".38" stop-color="#090812" stop-opacity=".04"/>
 <stop offset=".59" stop-color="#050610" stop-opacity=".42"/><stop offset="1" stop-color="#040409" stop-opacity=".80"/></linearGradient>
-<linearGradient id="area" x2="0" y2="1"><stop stop-color="#ffa238" stop-opacity=".68"/><stop offset="1" stop-color="#b35b15" stop-opacity=".06"/></linearGradient>
+<linearGradient id="wash" x2="0" y2="1"><stop stop-color="#7b3016" stop-opacity=".68"/><stop offset="1" stop-color="#a5411d" stop-opacity=".08"/></linearGradient>
 <radialGradient id="spark"><stop stop-color="currentColor"/><stop offset=".18" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
 <linearGradient id="ink" x2="0" y2="1"><stop stop-color="#181722" stop-opacity=".85"/><stop offset="1" stop-color="#07080f" stop-opacity=".9"/></linearGradient>
-<linearGradient id="ray"><stop stop-color="#ffd693" stop-opacity="0"/><stop offset=".5" stop-color="#ffd693" stop-opacity=".38"/><stop offset="1" stop-color="#ffd693" stop-opacity="0"/></linearGradient>
-<filter id="glow" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<radialGradient id="shadow"><stop stop-color="#03040b" stop-opacity=".9"/><stop offset="1" stop-color="#03040b" stop-opacity="0"/></radialGradient>
 <style>
-.motion{{display:none}}
+.writing{{display:none}}
+.journal text{{stroke:none;font-weight:bold}}
 text{{paint-order:stroke;stroke:#0c0806;stroke-width:2.6px;stroke-linejoin:round}}
 @media(prefers-reduced-motion:no-preference){{
 @keyframes pulse{{0%,100%{{opacity:.09}}45%{{opacity:.52}}}}
@@ -43,10 +48,14 @@ text{{paint-order:stroke;stroke:#0c0806;stroke-width:2.6px;stroke-linejoin:round
 @keyframes wake{{0%,19%,100%{{opacity:0}}6%{{opacity:.94}}}}
 .stage{{animation:stage 8s linear infinite}}
 .wake{{animation:wake 8s ease-in-out infinite}}
-@keyframes traverse{{from{{transform:translateX(0)}}to{{transform:translateX(852px)}}}}
-@keyframes visible{{0%,100%{{opacity:0}}6%,94%{{opacity:.8}}}}
-.motion{{display:inline;animation:visible 14s linear infinite}}
-.scan{{animation:traverse 14s linear infinite}}
+@supports (offset-path:path("M0 0L1 1")){{
+.writing{{display:inline;animation:visible 18s linear infinite}}
+@keyframes visible{{0%,100%{{opacity:0}}3%,86%{{opacity:1}}94%{{opacity:0}}}}
+@keyframes write{{0%{{offset-distance:0%}}86%,100%{{offset-distance:100%}}}}
+@keyframes inkline{{0%{{stroke-dashoffset:100}}86%,100%{{stroke-dashoffset:0}}}}
+.pen{{animation:write 18s linear infinite}}
+.draw{{stroke-dasharray:100;animation:inkline 18s linear infinite}}
+}}
 .pulse{{animation:pulse 5s ease-in-out infinite}}
 }}
 </style></defs>

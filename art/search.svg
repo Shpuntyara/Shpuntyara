@@ -6,13 +6,13 @@
 <linearGradient id="fade" x2="0" y2="1">
 <stop stop-color="#060811" stop-opacity=".30"/><stop offset=".38" stop-color="#090812" stop-opacity=".04"/>
 <stop offset=".59" stop-color="#050610" stop-opacity=".42"/><stop offset="1" stop-color="#040409" stop-opacity=".80"/></linearGradient>
-<linearGradient id="area" x2="0" y2="1"><stop stop-color="#ffa238" stop-opacity=".68"/><stop offset="1" stop-color="#b35b15" stop-opacity=".06"/></linearGradient>
+<linearGradient id="wash" x2="0" y2="1"><stop stop-color="#7b3016" stop-opacity=".68"/><stop offset="1" stop-color="#a5411d" stop-opacity=".08"/></linearGradient>
 <radialGradient id="spark"><stop stop-color="currentColor"/><stop offset=".18" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
 <linearGradient id="ink" x2="0" y2="1"><stop stop-color="#181722" stop-opacity=".85"/><stop offset="1" stop-color="#07080f" stop-opacity=".9"/></linearGradient>
-<linearGradient id="ray"><stop stop-color="#ffd693" stop-opacity="0"/><stop offset=".5" stop-color="#ffd693" stop-opacity=".38"/><stop offset="1" stop-color="#ffd693" stop-opacity="0"/></linearGradient>
-<filter id="glow" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<radialGradient id="shadow"><stop stop-color="#03040b" stop-opacity=".9"/><stop offset="1" stop-color="#03040b" stop-opacity="0"/></radialGradient>
 <style>
-.motion{display:none}
+.writing{display:none}
+.journal text{stroke:none;font-weight:bold}
 text{paint-order:stroke;stroke:#0c0806;stroke-width:2.6px;stroke-linejoin:round}
 @media(prefers-reduced-motion:no-preference){
 @keyframes pulse{0%,100%{opacity:.09}45%{opacity:.52}}
@@ -20,10 +20,14 @@ text{paint-order:stroke;stroke:#0c0806;stroke-width:2.6px;stroke-linejoin:round}
 @keyframes wake{0%,19%,100%{opacity:0}6%{opacity:.94}}
 .stage{animation:stage 8s linear infinite}
 .wake{animation:wake 8s ease-in-out infinite}
-@keyframes traverse{from{transform:translateX(0)}to{transform:translateX(852px)}}
-@keyframes visible{0%,100%{opacity:0}6%,94%{opacity:.8}}
-.motion{display:inline;animation:visible 14s linear infinite}
-.scan{animation:traverse 14s linear infinite}
+@supports (offset-path:path("M0 0L1 1")){
+.writing{display:inline;animation:visible 18s linear infinite}
+@keyframes visible{0%,100%{opacity:0}3%,86%{opacity:1}94%{opacity:0}}
+@keyframes write{0%{offset-distance:0%}86%,100%{offset-distance:100%}}
+@keyframes inkline{0%{stroke-dashoffset:100}86%,100%{stroke-dashoffset:0}}
+.pen{animation:write 18s linear infinite}
+.draw{stroke-dasharray:100;animation:inkline 18s linear infinite}
+}
 .pulse{animation:pulse 5s ease-in-out infinite}
 }
 </style></defs>
@@ -32,55 +36,159 @@ text{paint-order:stroke;stroke:#0c0806;stroke-width:2.6px;stroke-linejoin:round}
 <rect width="1000" height="505" fill="url(#fade)"/>
 <circle cx="29" cy="311" r="44" class="pulse" opacity=".25" color="#ffa935" fill="url(#spark)"/>
     <circle cx="956" cy="307" r="42" class="pulse" style="animation-delay:-2.3s" opacity=".25" color="#ffb449" fill="url(#spark)"/>
-<text x="500" y="67" text-anchor="middle" fill="url(#metal)" font-family="Georgia,Times New Roman,serif" font-size="45" letter-spacing="0">The Gear Search</text><text x="500" y="106" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="21" letter-spacing="0">Forever   /   Fury Warrior   /   10,000 gold   /   Quick search</text><g transform="translate(500 132)" fill="#ffd18b">
-    <path d="M-230.0 0L-14 -1 0 -5 14 -1 230.0 0 14 1 0 5 -14 1Z"/></g><g fill="none" stroke-linecap="round" stroke="#ffd18b"><path d="M211 218C249 218 240 284 286 284" stroke="#07070c" opacity=".8" stroke-width="7"/><path d="M211 218C249 218 240 284 286 284" stroke-width="2.1" opacity=".82"/><path d="M211 218C249 218 240 284 286 284" class="stage" pathLength="100" opacity="0"
-            stroke="#ffd18b" stroke-width="12" stroke-dasharray="9 130"
-            style="animation-delay:0s;--strength:0.24"/><path d="M211 218C249 218 240 284 286 284" class="stage" pathLength="100" opacity="0"
-            stroke="#ffd18b" stroke-width="5" stroke-dasharray="13 130"
-            style="animation-delay:0s;--strength:0.9"/><path d="M211 218C249 218 240 284 286 284" class="stage" pathLength="100" opacity="0"
-            stroke="#fffbea" stroke-width="3" stroke-dasharray="7 130"
-            style="animation-delay:0s;--strength:1"/></g><g fill="none" stroke-linecap="round" stroke="#98e4de"><path d="M211 380C249 380 240 314 286 314" stroke="#07070c" opacity=".8" stroke-width="7"/><path d="M211 380C249 380 240 314 286 314" stroke-width="2.1" opacity=".82"/><path d="M211 380C249 380 240 314 286 314" class="stage" pathLength="100" opacity="0"
-            stroke="#98e4de" stroke-width="12" stroke-dasharray="9 130"
-            style="animation-delay:0s;--strength:0.24"/><path d="M211 380C249 380 240 314 286 314" class="stage" pathLength="100" opacity="0"
-            stroke="#98e4de" stroke-width="5" stroke-dasharray="13 130"
-            style="animation-delay:0s;--strength:0.9"/><path d="M211 380C249 380 240 314 286 314" class="stage" pathLength="100" opacity="0"
-            stroke="#fffbea" stroke-width="3" stroke-dasharray="7 130"
-            style="animation-delay:0s;--strength:1"/></g><g fill="none" stroke-linecap="round" stroke="#ffd18b"><path d="M470 299H530" stroke="#07070c" opacity=".8" stroke-width="7"/><path d="M470 299H530" stroke-width="2.1" opacity=".82"/><path d="M470 299H530" class="stage" pathLength="100" opacity="0"
-            stroke="#ffd18b" stroke-width="12" stroke-dasharray="9 130"
-            style="animation-delay:2s;--strength:0.24"/><path d="M470 299H530" class="stage" pathLength="100" opacity="0"
-            stroke="#ffd18b" stroke-width="5" stroke-dasharray="13 130"
-            style="animation-delay:2s;--strength:0.9"/><path d="M470 299H530" class="stage" pathLength="100" opacity="0"
-            stroke="#fffbea" stroke-width="3" stroke-dasharray="7 130"
-            style="animation-delay:2s;--strength:1"/></g><g fill="none" stroke-linecap="round" stroke="#ffd18b"><path d="M714 284C760 284 751 218 789 218" stroke="#07070c" opacity=".8" stroke-width="7"/><path d="M714 284C760 284 751 218 789 218" stroke-width="2.1" opacity=".82"/><path d="M714 284C760 284 751 218 789 218" class="stage" pathLength="100" opacity="0"
-            stroke="#ffd18b" stroke-width="12" stroke-dasharray="9 130"
-            style="animation-delay:4s;--strength:0.24"/><path d="M714 284C760 284 751 218 789 218" class="stage" pathLength="100" opacity="0"
-            stroke="#ffd18b" stroke-width="5" stroke-dasharray="13 130"
-            style="animation-delay:4s;--strength:0.9"/><path d="M714 284C760 284 751 218 789 218" class="stage" pathLength="100" opacity="0"
-            stroke="#fffbea" stroke-width="3" stroke-dasharray="7 130"
-            style="animation-delay:4s;--strength:1"/></g><g fill="none" stroke-linecap="round" stroke="#98e4de"><path d="M714 314C760 314 751 380 789 380" stroke="#07070c" opacity=".8" stroke-width="7"/><path d="M714 314C760 314 751 380 789 380" stroke-width="2.1" opacity=".82"/><path d="M714 314C760 314 751 380 789 380" class="stage" pathLength="100" opacity="0"
-            stroke="#98e4de" stroke-width="12" stroke-dasharray="9 130"
-            style="animation-delay:4s;--strength:0.24"/><path d="M714 314C760 314 751 380 789 380" class="stage" pathLength="100" opacity="0"
-            stroke="#98e4de" stroke-width="5" stroke-dasharray="13 130"
-            style="animation-delay:4s;--strength:0.9"/><path d="M714 314C760 314 751 380 789 380" class="stage" pathLength="100" opacity="0"
-            stroke="#fffbea" stroke-width="3" stroke-dasharray="7 130"
-            style="animation-delay:4s;--strength:1"/></g><path transform="translate(282 284)" d="M0 0L-12 -7 -9 0 -12 7Z" fill="#ffd18b" stroke="#101016"/><path transform="translate(282 314)" d="M0 0L-12 -7 -9 0 -12 7Z" fill="#98e4de" stroke="#101016"/><path transform="translate(526 299)" d="M0 0L-12 -7 -9 0 -12 7Z" fill="#ffd18b" stroke="#101016"/><path transform="translate(785 218)" d="M0 0L-12 -7 -9 0 -12 7Z" fill="#ffd18b" stroke="#101016"/><path transform="translate(785 380)" d="M0 0L-12 -7 -9 0 -12 7Z" fill="#98e4de" stroke="#101016"/><g transform="translate(121 218)">
-    <path d="M-80 -45H80l10 10V35l-10 10H-80l-10 -10V-35Z" fill="url(#ink)" stroke="#ffd18b" stroke-opacity=".52"/>
-    <path d="M-80 -45H80l10 10V35l-10 10H-80l-10 -10V-35Z" fill="none" stroke="#ffd18b" stroke-width="2" opacity="0" class="wake" style="animation-delay:0s"/>
-    <path d="M-55 -45l55 -2 55 2 -55 2Z" fill="#ffd18b"/><text x="0" y="-6" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="23" letter-spacing="0">Character</text><text x="0" y="24" text-anchor="middle" fill="#ffd18b" font-family="Georgia,Times New Roman,serif" font-size="22" letter-spacing="0">415.39 DPS</text></g><g transform="translate(121 380)">
-    <path d="M-80 -45H80l10 10V35l-10 10H-80l-10 -10V-35Z" fill="url(#ink)" stroke="#98e4de" stroke-opacity=".52"/>
-    <path d="M-80 -45H80l10 10V35l-10 10H-80l-10 -10V-35Z" fill="none" stroke="#98e4de" stroke-width="2" opacity="0" class="wake" style="animation-delay:0s"/>
-    <path d="M-55 -45l55 -2 55 2 -55 2Z" fill="#98e4de"/><text x="0" y="-6" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="23" letter-spacing="0">Auction</text><text x="0" y="24" text-anchor="middle" fill="#98e4de" font-family="Georgia,Times New Roman,serif" font-size="22" letter-spacing="0">236,858 listings</text></g><g transform="translate(378 299)">
-    <path d="M-82 -57H82l10 10V47l-10 10H-82l-10 -10V-47Z" fill="url(#ink)" stroke="#ffd18b" stroke-opacity=".52"/>
-    <path d="M-82 -57H82l10 10V47l-10 10H-82l-10 -10V-47Z" fill="none" stroke="#ffd18b" stroke-width="2" opacity="0" class="wake" style="animation-delay:1.7s"/>
-    <path d="M-55 -57l55 -2 55 2 -55 2Z" fill="#ffd18b"/><text x="0" y="-19" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="23" letter-spacing="0">Rust selection</text><text x="0" y="11" text-anchor="middle" fill="#ffd18b" font-family="Georgia,Times New Roman,serif" font-size="22" letter-spacing="0">72 builds visited</text><text x="0" y="38" text-anchor="middle" fill="#fff0d3" font-family="Arial,sans-serif" font-size="16" letter-spacing="0">Budget &amp; gear rules</text></g><g transform="translate(622 299)">
-    <path d="M-82 -57H82l10 10V47l-10 10H-82l-10 -10V-47Z" fill="url(#ink)" stroke="#98e4de" stroke-opacity=".52"/>
-    <path d="M-82 -57H82l10 10V47l-10 10H-82l-10 -10V-47Z" fill="none" stroke="#98e4de" stroke-width="2" opacity="0" class="wake" style="animation-delay:3.7s"/>
-    <path d="M-55 -57l55 -2 55 2 -55 2Z" fill="#98e4de"/><text x="0" y="-19" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="23" letter-spacing="0">Combat tests</text><text x="0" y="11" text-anchor="middle" fill="#98e4de" font-family="Georgia,Times New Roman,serif" font-size="22" letter-spacing="0">48 builds scored</text><text x="0" y="38" text-anchor="middle" fill="#fff0d3" font-family="Arial,sans-serif" font-size="16" letter-spacing="0">ForeverSims</text></g><g transform="translate(879 218)">
-    <path d="M-80 -57H80l10 10V47l-10 10H-80l-10 -10V-47Z" fill="url(#ink)" stroke="#ffd18b" stroke-opacity=".52"/>
-    <path d="M-80 -57H80l10 10V47l-10 10H-80l-10 -10V-47Z" fill="none" stroke="#ffd18b" stroke-width="2" opacity="0" class="wake" style="animation-delay:5.7s"/>
-    <path d="M-55 -57l55 -2 55 2 -55 2Z" fill="#ffd18b"/><text x="0" y="-19" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="23" letter-spacing="0">Highest DPS</text><text x="0" y="11" text-anchor="middle" fill="#ffd18b" font-family="Georgia,Times New Roman,serif" font-size="22" letter-spacing="0">421.11 DPS</text><text x="0" y="38" text-anchor="middle" fill="#fff0d3" font-family="Arial,sans-serif" font-size="16" letter-spacing="0">29g 99s 99c</text></g><g transform="translate(879 380)">
-    <path d="M-80 -57H80l10 10V47l-10 10H-80l-10 -10V-47Z" fill="url(#ink)" stroke="#98e4de" stroke-opacity=".52"/>
-    <path d="M-80 -57H80l10 10V47l-10 10H-80l-10 -10V-47Z" fill="none" stroke="#98e4de" stroke-width="2" opacity="0" class="wake" style="animation-delay:5.7s"/>
-    <path d="M-55 -57l55 -2 55 2 -55 2Z" fill="#98e4de"/><text x="0" y="-19" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="23" letter-spacing="0">Best value</text><text x="0" y="11" text-anchor="middle" fill="#98e4de" font-family="Georgia,Times New Roman,serif" font-size="22" letter-spacing="0">417.91 DPS</text><text x="0" y="38" text-anchor="middle" fill="#fff0d3" font-family="Arial,sans-serif" font-size="16" letter-spacing="0">3g 22s 98c</text></g><text x="500" y="471" text-anchor="middle" fill="#ffd18b" font-family="Georgia,Times New Roman,serif" font-size="16" letter-spacing="2.4">EU 111    ·    20 DEC 2026    ·    DEV</text>
+<text x="500" y="64" text-anchor="middle" fill="url(#metal)" font-family="Georgia,Times New Roman,serif" font-size="46" letter-spacing="0">The Gear Search</text><text x="500" y="101" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="20" letter-spacing="0">Forever   /   Fury Warrior   /   10,000 gold   /   Quick search</text><g transform="translate(500 125)" fill="#ffd18b">
+    <path d="M-230.0 0L-14 -1 0 -5 14 -1 230.0 0 14 1 0 5 -14 1Z"/></g><g fill="none" stroke="#ffb537" stroke-linecap="round">
+    <path d="M135 178C270 116 242 286 378 286" stroke="#030610" opacity=".52" stroke-width="8"/>
+    <path d="M135 178C270 116 242 286 378 286" stroke-width="7" opacity=".18"/>
+    <path d="M135 178C270 116 242 286 378 286" stroke-width="1.5" opacity=".54"/>
+    <path d="M135 178C270 116 242 286 378 286" stroke-width="3" stroke-dasharray="1 9"/><path d="M135 178C270 116 242 286 378 286" class="stage" pathLength="100" opacity="0"
+        stroke="#ffb537" stroke-width="14" stroke-dasharray="6 130"
+        style="animation-delay:0s;--strength:0.23"/><path d="M135 178C270 116 242 286 378 286" class="stage" pathLength="100" opacity="0"
+        stroke="#ffb537" stroke-width="6" stroke-dasharray="10 130"
+        style="animation-delay:0s;--strength:0.76"/><path d="M135 178C270 116 242 286 378 286" class="stage" pathLength="100" opacity="0"
+        stroke="#fffcef" stroke-width="3.5" stroke-dasharray="4 130"
+        style="animation-delay:0s;--strength:1"/></g><g fill="none" stroke="#3cf1e2" stroke-linecap="round">
+    <path d="M135 366C213 416 283 286 378 286" stroke="#030610" opacity=".52" stroke-width="8"/>
+    <path d="M135 366C213 416 283 286 378 286" stroke-width="7" opacity=".18"/>
+    <path d="M135 366C213 416 283 286 378 286" stroke-width="1.5" opacity=".54"/>
+    <path d="M135 366C213 416 283 286 378 286" stroke-width="3" stroke-dasharray="1 9"/><path d="M135 366C213 416 283 286 378 286" class="stage" pathLength="100" opacity="0"
+        stroke="#3cf1e2" stroke-width="14" stroke-dasharray="6 130"
+        style="animation-delay:0s;--strength:0.23"/><path d="M135 366C213 416 283 286 378 286" class="stage" pathLength="100" opacity="0"
+        stroke="#3cf1e2" stroke-width="6" stroke-dasharray="10 130"
+        style="animation-delay:0s;--strength:0.76"/><path d="M135 366C213 416 283 286 378 286" class="stage" pathLength="100" opacity="0"
+        stroke="#fffcef" stroke-width="3.5" stroke-dasharray="4 130"
+        style="animation-delay:0s;--strength:1"/></g><g fill="none" stroke="#ffd18b" stroke-linecap="round">
+    <path d="M378 286Q500 248 622 286" stroke="#030610" opacity=".52" stroke-width="8"/>
+    <path d="M378 286Q500 248 622 286" stroke-width="7" opacity=".18"/>
+    <path d="M378 286Q500 248 622 286" stroke-width="1.5" opacity=".54"/>
+    <path d="M378 286Q500 248 622 286" stroke-width="3" stroke-dasharray="1 9"/><path d="M378 286Q500 248 622 286" class="stage" pathLength="100" opacity="0"
+        stroke="#ffd18b" stroke-width="14" stroke-dasharray="6 130"
+        style="animation-delay:2s;--strength:0.23"/><path d="M378 286Q500 248 622 286" class="stage" pathLength="100" opacity="0"
+        stroke="#ffd18b" stroke-width="6" stroke-dasharray="10 130"
+        style="animation-delay:2s;--strength:0.76"/><path d="M378 286Q500 248 622 286" class="stage" pathLength="100" opacity="0"
+        stroke="#fffcef" stroke-width="3.5" stroke-dasharray="4 130"
+        style="animation-delay:2s;--strength:1"/></g><g fill="none" stroke="#ffd18b" stroke-linecap="round">
+    <path d="M622 286C750 286 740 116 865 178" stroke="#030610" opacity=".52" stroke-width="8"/>
+    <path d="M622 286C750 286 740 116 865 178" stroke-width="7" opacity=".18"/>
+    <path d="M622 286C750 286 740 116 865 178" stroke-width="1.5" opacity=".54"/>
+    <path d="M622 286C750 286 740 116 865 178" stroke-width="3" stroke-dasharray="1 9"/><path d="M622 286C750 286 740 116 865 178" class="stage" pathLength="100" opacity="0"
+        stroke="#ffd18b" stroke-width="14" stroke-dasharray="6 130"
+        style="animation-delay:4s;--strength:0.23"/><path d="M622 286C750 286 740 116 865 178" class="stage" pathLength="100" opacity="0"
+        stroke="#ffd18b" stroke-width="6" stroke-dasharray="10 130"
+        style="animation-delay:4s;--strength:0.76"/><path d="M622 286C750 286 740 116 865 178" class="stage" pathLength="100" opacity="0"
+        stroke="#fffcef" stroke-width="3.5" stroke-dasharray="4 130"
+        style="animation-delay:4s;--strength:1"/></g><g fill="none" stroke="#98e4de" stroke-linecap="round">
+    <path d="M622 286C717 286 787 416 865 366" stroke="#030610" opacity=".52" stroke-width="8"/>
+    <path d="M622 286C717 286 787 416 865 366" stroke-width="7" opacity=".18"/>
+    <path d="M622 286C717 286 787 416 865 366" stroke-width="1.5" opacity=".54"/>
+    <path d="M622 286C717 286 787 416 865 366" stroke-width="3" stroke-dasharray="1 9"/><path d="M622 286C717 286 787 416 865 366" class="stage" pathLength="100" opacity="0"
+        stroke="#98e4de" stroke-width="14" stroke-dasharray="6 130"
+        style="animation-delay:4s;--strength:0.23"/><path d="M622 286C717 286 787 416 865 366" class="stage" pathLength="100" opacity="0"
+        stroke="#98e4de" stroke-width="6" stroke-dasharray="10 130"
+        style="animation-delay:4s;--strength:0.76"/><path d="M622 286C717 286 787 416 865 366" class="stage" pathLength="100" opacity="0"
+        stroke="#fffcef" stroke-width="3.5" stroke-dasharray="4 130"
+        style="animation-delay:4s;--strength:1"/></g><ellipse cx="135" cy="249" rx="154" ry="81" fill="url(#shadow)"/><g transform="translate(135 178)" color="#ffb537">
+    <circle r="50" fill="url(#spark)" opacity=".55"/>
+    <circle r="28" fill="url(#ink)" stroke="#d4aa67" stroke-width="1"/>
+    <circle r="24" fill="none" stroke="#ffb537" stroke-dasharray="1 5.283" stroke-width="3"/>
+    <circle r="21" stroke="#996837" fill="#12131d"/><g transform="rotate(0)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(90)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(180)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(270)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><path d="M0 -20L15 0 0 20 -15 0Z" fill="#ffb537" stroke="#ffdf91" stroke-width="2"/>
+    <path d="M0 19L-14 0 0 4 14 0Z" fill="#100b1f" opacity=".55"/>
+    <path d="M0 -18L14 0 0 4Z" fill="#4a1631" opacity=".4"/>
+    <path d="M0 -18L-14 0 -4 -4Z" fill="#fff"/>
+    <circle r="41" class="wake" opacity="0" style="animation-delay:0s" fill="url(#spark)"/>
+    <path d="M0 -12L2 -2 14 0 2 2 0 12 -2 2 -14 0 -2 -2Z" fill="white" class="wake" opacity="0" style="animation-delay:0s"/></g><text x="135" y="239" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="25" letter-spacing="0">Character</text><text x="135" y="266" text-anchor="middle" fill="#ffd18b" font-family="Georgia,Times New Roman,serif" font-size="21" letter-spacing="0">415.39 DPS</text><ellipse cx="135" cy="437" rx="154" ry="81" fill="url(#shadow)"/><g transform="translate(135 366)" color="#3cf1e2">
+    <circle r="50" fill="url(#spark)" opacity=".55"/>
+    <circle r="28" fill="url(#ink)" stroke="#d4aa67" stroke-width="1"/>
+    <circle r="24" fill="none" stroke="#3cf1e2" stroke-dasharray="1 5.283" stroke-width="3"/>
+    <circle r="21" stroke="#996837" fill="#12131d"/><g transform="rotate(0)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(90)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(180)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(270)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><path d="M0 -20L15 0 0 20 -15 0Z" fill="#3cf1e2" stroke="#ffdf91" stroke-width="2"/>
+    <path d="M0 19L-14 0 0 4 14 0Z" fill="#100b1f" opacity=".55"/>
+    <path d="M0 -18L14 0 0 4Z" fill="#4a1631" opacity=".4"/>
+    <path d="M0 -18L-14 0 -4 -4Z" fill="#fff"/>
+    <circle r="41" class="wake" opacity="0" style="animation-delay:0s" fill="url(#spark)"/>
+    <path d="M0 -12L2 -2 14 0 2 2 0 12 -2 2 -14 0 -2 -2Z" fill="white" class="wake" opacity="0" style="animation-delay:0s"/></g><text x="135" y="427" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="25" letter-spacing="0">Auction</text><text x="135" y="454" text-anchor="middle" fill="#98e4de" font-family="Georgia,Times New Roman,serif" font-size="21" letter-spacing="0">236,858 listings</text><ellipse cx="378" cy="200" rx="154" ry="81" fill="url(#shadow)"/><g transform="translate(378 286)" color="#ffb537">
+    <circle r="50" fill="url(#spark)" opacity=".55"/>
+    <circle r="28" fill="url(#ink)" stroke="#d4aa67" stroke-width="1"/>
+    <circle r="24" fill="none" stroke="#ffb537" stroke-dasharray="1 5.283" stroke-width="3"/>
+    <circle r="21" stroke="#996837" fill="#12131d"/><g transform="rotate(0)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(90)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(180)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(270)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><path d="M0 -20L15 0 0 20 -15 0Z" fill="#ffb537" stroke="#ffdf91" stroke-width="2"/>
+    <path d="M0 19L-14 0 0 4 14 0Z" fill="#100b1f" opacity=".55"/>
+    <path d="M0 -18L14 0 0 4Z" fill="#4a1631" opacity=".4"/>
+    <path d="M0 -18L-14 0 -4 -4Z" fill="#fff"/>
+    <circle r="41" class="wake" opacity="0" style="animation-delay:1.7s" fill="url(#spark)"/>
+    <path d="M0 -12L2 -2 14 0 2 2 0 12 -2 2 -14 0 -2 -2Z" fill="white" class="wake" opacity="0" style="animation-delay:1.7s"/></g><text x="378" y="190" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="25" letter-spacing="0">Rust selection</text><text x="378" y="217" text-anchor="middle" fill="#ffd18b" font-family="Georgia,Times New Roman,serif" font-size="21" letter-spacing="0">72 builds visited</text><text x="378" y="241" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="17" letter-spacing="0">Budget &amp; gear rules</text><ellipse cx="622" cy="200" rx="154" ry="81" fill="url(#shadow)"/><g transform="translate(622 286)" color="#3cf1e2">
+    <circle r="50" fill="url(#spark)" opacity=".55"/>
+    <circle r="28" fill="url(#ink)" stroke="#d4aa67" stroke-width="1"/>
+    <circle r="24" fill="none" stroke="#3cf1e2" stroke-dasharray="1 5.283" stroke-width="3"/>
+    <circle r="21" stroke="#996837" fill="#12131d"/><g transform="rotate(0)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(90)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(180)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(270)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><path d="M0 -20L15 0 0 20 -15 0Z" fill="#3cf1e2" stroke="#ffdf91" stroke-width="2"/>
+    <path d="M0 19L-14 0 0 4 14 0Z" fill="#100b1f" opacity=".55"/>
+    <path d="M0 -18L14 0 0 4Z" fill="#4a1631" opacity=".4"/>
+    <path d="M0 -18L-14 0 -4 -4Z" fill="#fff"/>
+    <circle r="41" class="wake" opacity="0" style="animation-delay:3.7s" fill="url(#spark)"/>
+    <path d="M0 -12L2 -2 14 0 2 2 0 12 -2 2 -14 0 -2 -2Z" fill="white" class="wake" opacity="0" style="animation-delay:3.7s"/></g><text x="622" y="190" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="25" letter-spacing="0">Combat tests</text><text x="622" y="217" text-anchor="middle" fill="#98e4de" font-family="Georgia,Times New Roman,serif" font-size="21" letter-spacing="0">48 builds scored</text><text x="622" y="241" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="17" letter-spacing="0">ForeverSims</text><ellipse cx="865" cy="249" rx="154" ry="81" fill="url(#shadow)"/><g transform="translate(865 178)" color="#ffb537">
+    <circle r="50" fill="url(#spark)" opacity=".55"/>
+    <circle r="28" fill="url(#ink)" stroke="#d4aa67" stroke-width="1"/>
+    <circle r="24" fill="none" stroke="#ffb537" stroke-dasharray="1 5.283" stroke-width="3"/>
+    <circle r="21" stroke="#996837" fill="#12131d"/><g transform="rotate(0)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(90)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(180)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(270)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><path d="M0 -20L15 0 0 20 -15 0Z" fill="#ffb537" stroke="#ffdf91" stroke-width="2"/>
+    <path d="M0 19L-14 0 0 4 14 0Z" fill="#100b1f" opacity=".55"/>
+    <path d="M0 -18L14 0 0 4Z" fill="#4a1631" opacity=".4"/>
+    <path d="M0 -18L-14 0 -4 -4Z" fill="#fff"/>
+    <circle r="41" class="wake" opacity="0" style="animation-delay:5.7s" fill="url(#spark)"/>
+    <path d="M0 -12L2 -2 14 0 2 2 0 12 -2 2 -14 0 -2 -2Z" fill="white" class="wake" opacity="0" style="animation-delay:5.7s"/></g><text x="865" y="239" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="25" letter-spacing="0">Highest DPS</text><text x="865" y="266" text-anchor="middle" fill="#ffd18b" font-family="Georgia,Times New Roman,serif" font-size="21" letter-spacing="0">421.11 DPS</text><text x="865" y="290" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="17" letter-spacing="0">29g 99s 99c</text><ellipse cx="865" cy="437" rx="154" ry="81" fill="url(#shadow)"/><g transform="translate(865 366)" color="#3cf1e2">
+    <circle r="50" fill="url(#spark)" opacity=".55"/>
+    <circle r="28" fill="url(#ink)" stroke="#d4aa67" stroke-width="1"/>
+    <circle r="24" fill="none" stroke="#3cf1e2" stroke-dasharray="1 5.283" stroke-width="3"/>
+    <circle r="21" stroke="#996837" fill="#12131d"/><g transform="rotate(0)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(90)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(180)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><g transform="rotate(270)">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g><path d="M0 -20L15 0 0 20 -15 0Z" fill="#3cf1e2" stroke="#ffdf91" stroke-width="2"/>
+    <path d="M0 19L-14 0 0 4 14 0Z" fill="#100b1f" opacity=".55"/>
+    <path d="M0 -18L14 0 0 4Z" fill="#4a1631" opacity=".4"/>
+    <path d="M0 -18L-14 0 -4 -4Z" fill="#fff"/>
+    <circle r="41" class="wake" opacity="0" style="animation-delay:5.7s" fill="url(#spark)"/>
+    <path d="M0 -12L2 -2 14 0 2 2 0 12 -2 2 -14 0 -2 -2Z" fill="white" class="wake" opacity="0" style="animation-delay:5.7s"/></g><text x="865" y="427" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="25" letter-spacing="0">Best value</text><text x="865" y="454" text-anchor="middle" fill="#98e4de" font-family="Georgia,Times New Roman,serif" font-size="21" letter-spacing="0">417.91 DPS</text><text x="865" y="478" text-anchor="middle" fill="#fff0d3" font-family="Georgia,Times New Roman,serif" font-size="17" letter-spacing="0">3g 22s 98c</text><text x="500" y="472" text-anchor="middle" fill="#ffd18b" font-family="Georgia,Times New Roman,serif" font-size="16" letter-spacing="2.4">EU 111    ·    20 DEC 2026    ·    DEV</text>
 <path d="M24 6H976L994 24V481L976 499H24L6 481V24Z" fill="none" stroke="#d4aa6b" opacity=".56"/>
 </svg>

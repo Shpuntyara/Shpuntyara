@@ -26,54 +26,64 @@ def seal(x,y,i,c,delay=0,scale=1):
     <path d="{icons[i]}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></g>'''
 
 def route(path, color, delay):
-    # Every branch has a normalized length, so paired pulses arrive together.
-    s = f'<g fill="none" stroke-linecap="round" stroke="{color}">'
-    s += f'<path d="{path}" stroke="#07070c" opacity=".8" stroke-width="7"/>'
-    s += f'<path d="{path}" stroke-width="2.1" opacity=".82"/>'
-    for width, length, tint, alpha in [(12,9,color,.24),(5,13,color,.9),(3,7,'#fffbea',1)]:
+    s = f'''<g fill="none" stroke="{color}" stroke-linecap="round">
+    <path d="{path}" stroke="#030610" opacity=".52" stroke-width="8"/>
+    <path d="{path}" stroke-width="7" opacity=".18"/>
+    <path d="{path}" stroke-width="1.5" opacity=".54"/>
+    <path d="{path}" stroke-width="3" stroke-dasharray="1 9"/>'''
+    for width,length,tint,alpha in [(14,6,color,.23),(6,10,color,.76),(3.5,4,'#fffcef',1)]:
         s += f'''<path d="{path}" class="stage" pathLength="100" opacity="0"
-            stroke="{tint}" stroke-width="{width}" stroke-dasharray="{length} 130"
-            style="animation-delay:{delay}s;--strength:{alpha}"/>'''
+        stroke="{tint}" stroke-width="{width}" stroke-dasharray="{length} 130"
+        style="animation-delay:{delay}s;--strength:{alpha}"/>'''
     return s + '</g>'
 
 
-def node(x, y, width, title, value, note, color, delay):
-    r = width//2
-    h = 57 if note else 45
-    edge = f'M{-r+10} {-h}H{r-10}l10 10V{h-10}l-10 10H{-r+10}l-10 -10V{-h+10}Z'
-    s = f'''<g transform="translate({x} {y})">
-    <path d="{edge}" fill="url(#ink)" stroke="{color}" stroke-opacity=".52"/>
-    <path d="{edge}" fill="none" stroke="{color}" stroke-width="2" opacity="0" class="wake" style="animation-delay:{delay}s"/>
-    <path d="M-55 {-h}l55 -2 55 2 -55 2Z" fill="{color}"/>'''
-    s += text(0, -19 if note else -6, title, 23, IVORY)
-    s += text(0, 11 if note else 24, value, 22, color)
-    if note:
-        s += text(0,38,note,16,IVORY,sans=True)
-    return s + '</g>'
+def waypoint(x,y,color,delay):
+    # Faceted stones and thin gold compass points mark the flight stops.
+    s = f'''<g transform="translate({x} {y})" color="{color}">
+    <circle r="50" fill="url(#spark)" opacity=".55"/>
+    <circle r="28" fill="url(#ink)" stroke="#d4aa67" stroke-width="1"/>
+    <circle r="24" fill="none" stroke="{color}" stroke-dasharray="1 5.283" stroke-width="3"/>
+    <circle r="21" stroke="#996837" fill="#12131d"/>'''
+    for angle in range(0,360,90):
+        s += f'''<g transform="rotate({angle})">
+        <path d="M0 -37L7 -22 0 -18 -7 -22Z" fill="url(#metal)" stroke="#392113"/>
+        <path d="M0 -34V-20L5 -23Z" fill="#77401a"/></g>'''
+    return s + f'''<path d="M0 -20L15 0 0 20 -15 0Z" fill="{color}" stroke="#ffdf91" stroke-width="2"/>
+    <path d="M0 19L-14 0 0 4 14 0Z" fill="#100b1f" opacity=".55"/>
+    <path d="M0 -18L14 0 0 4Z" fill="#4a1631" opacity=".4"/>
+    <path d="M0 -18L-14 0 -4 -4Z" fill="#fff"/>
+    <circle r="41" class="wake" opacity="0" style="animation-delay:{delay}s" fill="url(#spark)"/>
+    <path d="M0 -12L2 -2 14 0 2 2 0 12 -2 2 -14 0 -2 -2Z" fill="white" class="wake" opacity="0" style="animation-delay:{delay}s"/></g>'''
 
 
 def gear_search():
-    s = text(500,67,'The Gear Search',45,METAL)
-    s += text(500,106,'Forever   /   Fury Warrior   /   10,000 gold   /   Quick search',21,IVORY)
-    s += rule(500,132,460)
+    s = text(500,64,'The Gear Search',46,METAL)
+    s += text(500,101,'Forever   /   Fury Warrior   /   10,000 gold   /   Quick search',20,IVORY)
+    s += rule(500,125,460)
     for path,color,delay in [
-        ('M211 218C249 218 240 284 286 284',GOLD,0),
-        ('M211 380C249 380 240 314 286 314',ICE,0),
-        ('M470 299H530',GOLD,2),
-        ('M714 284C760 284 751 218 789 218',GOLD,4),
-        ('M714 314C760 314 751 380 789 380',ICE,4)]:
+        ('M135 178C270 116 242 286 378 286','#ffb537',0),
+        ('M135 366C213 416 283 286 378 286','#3cf1e2',0),
+        ('M378 286Q500 248 622 286',GOLD,2),
+        ('M622 286C750 286 740 116 865 178',GOLD,4),
+        ('M622 286C717 286 787 416 865 366',ICE,4)]:
         s += route(path,color,delay)
-    for x,y,color in [(286,284,GOLD),(286,314,ICE),(530,299,GOLD),(789,218,GOLD),(789,380,ICE)]:
-        s += f'<path transform="translate({x-4} {y})" d="M0 0L-12 -7 -9 0 -12 7Z" fill="{color}" stroke="#101016"/>'
-    for args in [
-        (121,218,180,'Character','415.39 DPS','',GOLD,0),
-        (121,380,180,'Auction','236,858 listings','',ICE,0),
-        (378,299,184,'Rust selection','72 builds visited','Budget &amp; gear rules',GOLD,1.7),
-        (622,299,184,'Combat tests','48 builds scored','ForeverSims',ICE,3.7),
-        (879,218,180,'Highest DPS','421.11 DPS','29g 99s 99c',GOLD,5.7),
-        (879,380,180,'Best value','417.91 DPS','3g 22s 98c',ICE,5.7)]:
-        s += node(*args)
-    s += text(500,471,'EU 111    ·    20 DEC 2026    ·    DEV',16,GOLD,'middle',2.4)
+    for x,y,title,value,note,color,delay in [
+        (135,178,'Character','415.39 DPS','',GOLD,0),
+        (135,366,'Auction','236,858 listings','',ICE,0),
+        (378,286,'Rust selection','72 builds visited','Budget &amp; gear rules',GOLD,1.7),
+        (622,286,'Combat tests','48 builds scored','ForeverSims',ICE,3.7),
+        (865,178,'Highest DPS','421.11 DPS','29g 99s 99c',GOLD,5.7),
+        (865,366,'Best value','417.91 DPS','3g 22s 98c',ICE,5.7)]:
+        above = x in (378,622)
+        baseline = y-96 if above else y+61
+        s += f'<ellipse cx="{x}" cy="{baseline+10}" rx="154" ry="81" fill="url(#shadow)"/>'
+        s += waypoint(x,y,'#ffb537' if color==GOLD else '#3cf1e2',delay)
+        s += text(x,baseline,title,25,IVORY)
+        s += text(x,baseline+27,value,21,color)
+        if note:
+            s += text(x,baseline+51,note,17,IVORY)
+    s += text(500,472,'EU 111    ·    20 DEC 2026    ·    DEV',16,GOLD,'middle',2.4)
 
     effects = '''
     <circle cx="29" cy="311" r="44" class="pulse" opacity=".25" color="#ffa935" fill="url(#spark)"/>
