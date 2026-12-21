@@ -7,4 +7,13 @@
 <rect x="5" y="5" width="1236" height="233" stroke="#d7baff" stroke-opacity=".8" fill="none" stroke-width="2"/>
 <path d="M55 54m-0 -8l9 8-9 8-9-8Z" fill="#d7baff" class="jewel" transform="translate(12 0)"/>
 <path d="M87 54H240" stroke="#d7baff" stroke-width="2" opacity=".8"/>
-<text font-family="Georgia,serif" text-anchor="start" fill="#fff1d6" font-size="61" x="55" y="119">Retail calibration</text><text x="58" y="169" fill="#d7baff" font-family="Arial,sans-serif" font-size="37">Reuse an active stat calculation.</text></svg>
+<text font-family="Georgia,serif" text-anchor="start" fill="#fff1d6" font-size="61" x="55" y="119">Retail calibration</text><text x="58" y="169" fill="#d7baff" font-family="Arial,sans-serif" font-size="37">Reuse an active stat calculation.</text><defs><clipPath id="windowFx"><rect x="4" y="4" width="1238" height="235"/></clipPath><radialGradient id="bloomFx"><stop stop-color="#fffadf" stop-opacity=".85"/><stop offset=".34" stop-color="#d7baff" stop-opacity=".58"/><stop offset="1" stop-color="#d7baff" stop-opacity="0"/></radialGradient>
+<style>
+@keyframes spinFx{to{transform:rotate(360deg)}}
+@keyframes beatFx{0%,100%{opacity:.13;transform:scale(.72)}50%{opacity:.7;transform:scale(1.12)}}
+@keyframes flashFx{0%,62%,100%{opacity:0;transform:scale(.1) rotate(-35deg)}80%{opacity:1;transform:scale(1) rotate(10deg)}}
+@keyframes driftFx{0%{opacity:0}20%{opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes glideFx{0%,42%{stroke-dashoffset:16;opacity:0}57%{opacity:1}85%,100%{stroke-dashoffset:-104;opacity:0}}
+@keyframes arrowFx{0%,70%,100%{transform:translate(0,0)}85%{transform:translate(5px,-5px)}}
+@media (prefers-reduced-motion:reduce){.fx{display:none}path{animation:none!important}}
+</style></defs><g class="fx" clip-path="url(#windowFx)"><g transform="translate(940 106)"><g style="animation:beatFx 2.8s ease-in-out -0s infinite"><circle r="94" fill="url(#bloomFx)"/></g></g><g transform="translate(940 106)"><g style="animation:spinFx 7s linear -0s infinite"><circle r="79" fill="none" stroke="#d7baff" stroke-width="2.4" stroke-dasharray="63.2 31.6 4.74 9.48 7.9 131.14" opacity=".65"/><circle cx="79" r="4" fill="white"/><circle cx="79" r="15" fill="url(#bloomFx)"/></g></g><g transform="translate(890 62)"><g style="animation:flashFx 3.9s ease-in-out -0s infinite"><circle r="27.900000000000002" fill="url(#bloomFx)"/><path transform="scale(0.9)" d="M0 -24L2 -3L19 0L2 3L0 24L-2 3L-19 0L-2 -3Z" fill="#ffffec"/></g></g><g transform="translate(1012 148)"><g style="animation:flashFx 3.9s ease-in-out -1.4s infinite"><circle r="29.45" fill="url(#bloomFx)"/><path transform="scale(0.95)" d="M0 -24L2 -3L19 0L2 3L0 24L-2 3L-19 0L-2 -3Z" fill="#ffffec"/></g></g></g></svg>

@@ -7,4 +7,13 @@
 <rect x="5" y="5" width="609" height="233" stroke="#bacfff" stroke-opacity=".8" fill="none" stroke-width="2"/>
 <path d="M445 69m-0 -8l9 8-9 8-9-8Z" fill="#bacfff" class="jewel" transform="translate(0 0)"/>
 <path d="M327 69H426M464 69H563" stroke="#bacfff" stroke-width="2" opacity=".8"/>
-<text font-family="Georgia,serif" text-anchor="middle" fill="#fff1d6" font-size="55" x="445" y="151">Validation</text></svg>
+<text font-family="Georgia,serif" text-anchor="middle" fill="#fff1d6" font-size="55" x="445" y="151">Validation</text><defs><clipPath id="windowFx"><rect x="4" y="4" width="611" height="235"/></clipPath><radialGradient id="bloomFx"><stop stop-color="#fffadf" stop-opacity=".85"/><stop offset=".34" stop-color="#bacfff" stop-opacity=".58"/><stop offset="1" stop-color="#bacfff" stop-opacity="0"/></radialGradient>
+<style>
+@keyframes spinFx{to{transform:rotate(360deg)}}
+@keyframes beatFx{0%,100%{opacity:.13;transform:scale(.72)}50%{opacity:.7;transform:scale(1.12)}}
+@keyframes flashFx{0%,62%,100%{opacity:0;transform:scale(.1) rotate(-35deg)}80%{opacity:1;transform:scale(1) rotate(10deg)}}
+@keyframes driftFx{0%{opacity:0}20%{opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes glideFx{0%,42%{stroke-dashoffset:16;opacity:0}57%{opacity:1}85%,100%{stroke-dashoffset:-104;opacity:0}}
+@keyframes arrowFx{0%,70%,100%{transform:translate(0,0)}85%{transform:translate(5px,-5px)}}
+@media (prefers-reduced-motion:reduce){.fx{display:none}path{animation:none!important}}
+</style></defs><g class="fx" clip-path="url(#windowFx)"><g transform="translate(157 111)"><g style="animation:beatFx 2.8s ease-in-out -0s infinite"><circle r="51" fill="url(#bloomFx)"/></g></g><g transform="translate(163 85)"><g style="animation:flashFx 3.9s ease-in-out -0s infinite"><circle r="29.45" fill="url(#bloomFx)"/><path transform="scale(0.95)" d="M0 -24L2 -3L19 0L2 3L0 24L-2 3L-19 0L-2 -3Z" fill="#ffffec"/></g></g><path d="M40 43L160 205" pathLength="100" stroke="#fffacc" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="14 110" style="animation:glideFx 4.2s ease-in-out infinite"/></g></svg>
