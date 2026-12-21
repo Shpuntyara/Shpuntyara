@@ -1,28 +1,18 @@
 """Render the auction comparison, simulation report and tool standards."""
 from pathlib import Path
-from profile_art import GOLD, ICE, IVORY, METAL, report, rule, text
+from profile_art import GOLD, ICE, IVORY, METAL, illustration, report, rule, text
 
 STYLE = """
 <defs>
-<linearGradient id="sunsteel" x2="0" y2="1">
- <stop stop-color="#fffbd8"/><stop offset=".46" stop-color="#ffc262"/>
- <stop offset=".51" stop-color="#8f4921"/><stop offset="1" stop-color="#e59637"/>
-</linearGradient>
-<linearGradient id="froststeel" x2="0" y2="1">
- <stop stop-color="#e9ffff"/><stop offset=".46" stop-color="#7ce7ef"/>
- <stop offset=".51" stop-color="#1b516a"/><stop offset="1" stop-color="#4dc3dd"/>
-</linearGradient>
 <linearGradient id="soot" x2="0" y2="1">
  <stop stop-color="#100c0b"/><stop offset="1" stop-color="#100c0b" stop-opacity="0"/>
 </linearGradient>
 <style>
 @media(prefers-reduced-motion:no-preference){
  @keyframes glint{0%,34%,58%,100%{opacity:0}44%{opacity:.95}}
- @keyframes edge{0%,22%{stroke-dashoffset:24;opacity:0}32%,54%{opacity:1}68%,100%{stroke-dashoffset:-104;opacity:0}}
  @keyframes ring{0%,55%{transform:scale(.3);opacity:0}62%{opacity:.86}85%,100%{transform:scale(1.3);opacity:0}}
  @keyframes fire{0%,100%{opacity:.19}35%{opacity:.52}60%{opacity:.25}78%{opacity:.47}}
  .glint{animation:glint 6s ease infinite}
- .edge{animation:edge 6s ease-in-out infinite}
  .ripple{animation:ring 5s ease-out infinite}
  .fire{animation:fire 2.4s ease-in-out infinite}
 }
@@ -72,41 +62,43 @@ def inspection():
     render('compare','jewels',500,'Gear comparison · Two recommendations from the same auction',s)
 
 
-def blade(y,n,color,delay):
-    # The guard is the shared zero point. Only the blade encodes fight count.
-    w = 497*n/47206
-    alloy = 'sunsteel' if color=='#ffc469' else 'froststeel'
-    return f'''<g transform="translate(375 {y})" color="{color}">
-    <path d="M-62 -4H0V4H-62Z" fill="#502916" stroke="#d79c5b"/>
-    <path d="M-51 -4l5 8m5 -8 5 8m5 -8 5 8m5 -8 5 8" stroke="#eaac63" stroke-width="2"/>
-    <path d="M-69 0l10 -7 8 7 -8 7Z" fill="url(#metal)"/>
-    <path d="M0 -8H{w-32:.2f}L{w:.2f} 0 {w-32:.2f} 8H0Z" fill="url(#{alloy})" stroke="currentColor" stroke-width="1.5"/>
-    <path d="M0 -4H{w-37:.2f}" pathLength="100" class="edge" opacity="0" stroke="#fff" stroke-dasharray="17 125" stroke-width="4" style="animation-delay:-{delay}s"/>
-    <path d="M-14 -20L2 -13 8 0 2 13 -14 20 -7 8 -7 -8Z" fill="url(#metal)" stroke="#532f1b"/>
-    <path d="M-10 0L-3 -8 4 0 -3 8Z" fill="currentColor" stroke="#331a12"/>
-    </g>'''
-
-
 def combat():
-    s = '<rect width="1000" height="500" fill="#0c0506" opacity=".28"/>'
-    s += light(64,306,81,'#ff8022',kind='fire')
-    s += text(500,50,'COMBAT BENCHMARK',21,GOLD,spacing=4)
-    s += text(500,105,'3,032 fewer fights per search',45,METAL)
-    s += text(500,144,'Forever   /   Fury   /   17 slots',21)
-    s += rule(500,170,490)
-    for j,(name,a,b) in enumerate([('Cold search',47206,44174),('After preparation',39046,36014)]):
-        y = 221 + j*112
-        s += text(119,y+7,name,22)
-        s += text(119,y+46,f'−{100*(a-b)/a:.2f}%',30,ICE)
-        for k,(n,color) in enumerate([(a,'#ffc469'),(b,'#6be8f5')]):
-            row = y+42*k
-            s += text(289,row+7,['Before','After'][k],20,color,'end')
-            s += blade(row,n,color,5.4-j*1.6-k*.6)
-            s += text(966,row+7,f'{n:,}',22,IVORY,'end')
-    s += rule(500,410,731)
-    s += text(500,446,'Equivalent necklaces share combat results. Prices stay separate.',22)
-    s += text(500,478,'5 pairs per mode   ·   All 20 runs matched the reference recommendations.',18,GOLD)
-    render('combat','arena',500,'Combat benchmark · Physical fight counts',s)
+    s = """<style>
+    @media(prefers-reduced-motion:no-preference){
+      @keyframes orbit{to{transform:rotate(360deg)}}
+      .orbit{animation:orbit 9s linear infinite}
+      .reverse{animation-direction:reverse;animation-delay:-3s}
+    }</style>
+    <rect width="1000" height="555" fill="#100707" opacity=".27"/>"""
+    s += light(17,342,80,'#ff912a',kind='fire')
+    s += text(500,47,'COMBAT BENCHMARK',20,GOLD,spacing=4)
+    s += text(500,100,'3,032 fewer fights per search',45,METAL)
+    s += text(500,137,'Forever   /   Fury   /   17 slots',21)
+    s += rule(500,162,454)
+    for i,(name,before,after,tint) in enumerate([
+        ('Cold search',47206,44174,'#ffbd67'),
+        ('After preparation',39046,36014,'#85f1e7')]):
+        x = 278+444*i
+        s += f'<g transform="translate({x} 301)">'
+        s += '<ellipse cy="28" rx="240" ry="196" fill="url(#shadow)"/>'
+        s += text(0,-95,name,28,IVORY)
+        s += illustration('orb'+str(i),-87,-87,174,174)
+        direction = 'reverse' if i else ''
+        s += f'''<g class="orbit {direction}" opacity=".72">
+        <circle cy="-67" r="20" color="{tint}" fill="url(#spark)"/>
+        <circle cy="-67" r="2" fill="#fffbed"/>
+        <circle cy="67" r="15" color="{tint}" fill="url(#spark)"/></g>'''
+        s += glint(0,-76,tint,3*i)
+        s += text(0,10,f'−{100*(before-after)/before:.2f}%',31,tint)
+        for dx,label,value in [(-91,'BEFORE',before),(91,'AFTER',after)]:
+            s += text(dx,112,label,15,GOLD,spacing=2)
+            s += text(dx,146,f'{value:,}',31,IVORY if dx<0 else tint)
+        s += '<path d="M-32 136L13 134 8 129 27 136 8 143 13 138Z" fill="url(#metal)"/></g>'
+    s += rule(500,471,736)
+    s += text(500,503,'Equivalent necklaces share combat results. Prices stay separate.',22)
+    s += text(500,534,'5 pairs per mode   ·   All 20 runs matched the reference recommendations.',18,GOLD)
+    render('combat','arena',555,'Combat benchmark · Physical fight counts',s)
+
 
 
 def links():
