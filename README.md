@@ -1,8 +1,18 @@
 [![Shpuntyara • Gildra / WowArcana](art/harvest.svg)](https://wowarcana.com/)
 
-<p align="center"><b>I build tools for World of Warcraft players.</b><br>Choose an auction. Set your budget. Find your next upgrade.</p>
+<p align="center"><b>I build gear optimizers for World of Warcraft.</b><br>I work on combat simulation, backend services and deployment automation.</p>
 
 <p align="center"><a href="https://wowarcana.com/wow/auction"><img width="49%" src="art/sun-crown.svg" alt="Open the Retail auction"></a> <a href="https://wowarcana.com/wow/forever/auction"><img width="49%" src="art/soulglass.svg" alt="Open the Forever auction"></a></p>
+
+[![Engine room](art/foundry.svg)](https://github.com/Gildra-Foundation/Gildra)
+
+<p align="center"><a href="https://github.com/Gildra-Foundation/Gildra"><b>Gildra</b></a>　·　<a href="https://github.com/Gildra-Foundation/Server"><b>Infrastructure</b></a>　·　<a href="https://github.com/Manacost-Labs/devops-skill"><b>DevOps</b></a></p>
+
+[![My commits on Gildra dev over the last 90 complete days, including merges](art/chronicle.svg)](https://github.com/Gildra-Foundation/Gildra/commits/dev/)
+
+[![A Fury warrior and 236,858 listings feed a budget-aware search. The engine visits 72 builds and scores 48 for damage and value.](art/search.svg)](https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-closeout.md)
+
+The quick search compares affordable builds. It ranks the ones it tested by **total damage** and **damage gained per gold**. It can miss combinations outside that shortlist.
 
 <details>
 <summary><b>Inspect a build</b> · Fury Warrior, 10,000 gold</summary>
@@ -21,9 +31,21 @@ The second build gives **4.1× more damage gain per gold**. The first deals 3.20
 
 </details>
 
-[![Engine room](art/foundry.svg)](https://github.com/Gildra-Foundation/Gildra)
+[![Reusing fights for equivalent necklaces saved 3,032 fights per search in a fixed Forever test](art/performance.svg)](https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-forever.md)
 
-<p align="center"><a href="https://github.com/Gildra-Foundation/Gildra"><b>Gildra</b></a>　·　<a href="https://github.com/Gildra-Foundation/Server"><b>Infrastructure</b></a>　·　<a href="https://github.com/Manacost-Labs/devops-skill"><b>DevOps</b></a></p>
+[Benchmark details](https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/docs/reports/auction-combat/2026-12-20-prune-forever.md) · [When two items can share a simulation](https://github.com/Gildra-Foundation/Gildra/blob/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a/scripts/auction-combat/prune/certificate.md)
+
+![Arsenal — Rust, Go, Python, TypeScript, PostgreSQL, Docker, Linux and CI/CD](art/arsenal.svg)
+
+### From the forge
+
+| Selected work · 20 Dec 2026 | What changed |
+| --- | --- |
+| [DEV verification](https://github.com/Gildra-Foundation/Gildra/commit/c7f70e47e71ecffb0ab7ee9992a6cc5836bf288a) | Checked that both recommendations survived the upgrade. |
+| [Import recovery](https://github.com/Gildra-Foundation/Gildra/commit/4dbc65971e5ac72ec2bae669e6ec33c58ea3f0a2) | Restored interrupted imports against the intended catalog build. |
+| [Combat benchmarks](https://github.com/Gildra-Foundation/Gildra/commit/8407757d2a1d168c110e61701c9d97ba900ce3ca) | Compared cold and prepared searches across 20 runs. |
+| [Retail calibration](https://github.com/Gildra-Foundation/Gildra/commit/0671c2acf1b076fc114bff828f9176e90cd996c7) | Let a search join an identical calculation already running for the same player. |
+| [Production release](https://github.com/Gildra-Foundation/Gildra/commit/c1a3f1c4a3e8726644439eaf6b5df131668d85f6) | Shipped the Rust selection engine for Retail and Forever. |
 
 <details>
 <summary><b>Commit log</b> · Dev, prod and Windows</summary>
@@ -49,3 +71,5 @@ The second build gives **4.1× more damage gain per gold**. The first deals 3.20
 - [WowArcana console](https://github.com/Gildra-Foundation/Gildra/commits/388bdc66cd7b2638f78d73f95299c862beaf49f8/)
 
 </details>
+
+![Every calculation is a battle. Every upgrade is a victory.](art/epilogue.svg)

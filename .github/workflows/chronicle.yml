@@ -1,0 +1,26 @@
+name: Refresh development chronicle
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.repository == 'Shpuntyara/Shpuntyara' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render last 90 complete Warsaw days
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 chronicle.py
+      - name: Publish only the activity panel
+        run: |
+          git add art/chronicle.svg
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh Gildra activity'
+          git push origin HEAD:main
