@@ -24,10 +24,12 @@ def illustration(asset,x,y,width,height):
     return f'<image x="{x}" y="{y}" width="{width}" height="{height}" preserveAspectRatio="none" xlink:href="data:image/png;base64,{data}"/>'
 
 
-def report(name, scene, height, title, body, effects):
+def report(name, scene, height, title, body, effects, *, offset=0, gap=0, shading=1):
     jpg = b64encode(Path('art/scenes', scene+'.jpg').read_bytes()).decode('ascii')
+    backing = '<rect width="1000" height="100%" fill="#100c0b"/>' if offset else ''
+    viewport = f'0 {-gap} 1000 {height+2*gap}'
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-    width="1000" height="{height}" viewBox="0 0 1000 {height}" role="img">
+    width="1000" height="{height+2*gap}" viewBox="{viewport}" role="img">
 <title>{title}</title>
 <defs>
 <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff9eb"/><stop offset=".54" stop-color="#ffe2a6"/><stop offset="1" stop-color="#cf9551"/></linearGradient>
@@ -60,8 +62,8 @@ text{{paint-order:stroke;stroke:#0c0806;stroke-width:2.6px;stroke-linejoin:round
 }}
 </style></defs>
 
-<image width="1000" height="{height}" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/jpeg;base64,{jpg}"/>
-<rect width="1000" height="{height}" fill="url(#fade)"/>
+{backing}<image y="{offset}" width="1000" height="{height-offset}" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/jpeg;base64,{jpg}"/>
+<rect width="1000" height="{height}" opacity="{shading}" fill="url(#fade)"/>
 {effects.strip()}
 {body}
 <path d="M24 6H976L994 24V{height-24}L976 {height-6}H24L6 {height-24}V24Z" fill="none" stroke="#d4aa6b" opacity=".56"/>
