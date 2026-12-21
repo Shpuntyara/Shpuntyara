@@ -32,26 +32,25 @@ def report(name, scene, height, title, body, effects):
 <title>{title}</title>
 <defs>
 <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff9eb"/><stop offset=".54" stop-color="#ffe2a6"/><stop offset="1" stop-color="#cf9551"/></linearGradient>
-<linearGradient id="fade" x2="0" y2="1"><stop offset=".60" stop-color="#100e0e" stop-opacity="0"/><stop offset="1" stop-color="#100e0e"/></linearGradient>
+<linearGradient id="fade" x2="0" y2="1">
+<stop stop-color="#060811" stop-opacity=".30"/><stop offset=".38" stop-color="#090812" stop-opacity=".04"/>
+<stop offset=".59" stop-color="#050610" stop-opacity=".42"/><stop offset="1" stop-color="#040409" stop-opacity=".80"/></linearGradient>
 <linearGradient id="area" x2="0" y2="1"><stop stop-color="#ffa238" stop-opacity=".68"/><stop offset="1" stop-color="#b35b15" stop-opacity=".06"/></linearGradient>
-<linearGradient id="base" x2="0" y2="1"><stop offset=".67" stop-color="#100e0e"/><stop offset="1" stop-color="#09090b"/></linearGradient>
-<radialGradient id="spark"><stop stop-color="white"/><stop offset=".18" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+<radialGradient id="spark"><stop stop-color="currentColor"/><stop offset=".18" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
 <style>
-text{{paint-order:stroke;stroke:#0c0806;stroke-width:2px;stroke-linejoin:round}}
+text{{paint-order:stroke;stroke:#0c0806;stroke-width:2.6px;stroke-linejoin:round}}
 @media(prefers-reduced-motion:no-preference){{
-@keyframes pulse{{0%,100%{{opacity:.09}}45%{{opacity:.85}}}}
+@keyframes pulse{{0%,100%{{opacity:.09}}45%{{opacity:.52}}}}
 @keyframes beam{{0%{{stroke-dashoffset:5;opacity:0}}6%,89%{{opacity:1}}100%{{stroke-dashoffset:-104;opacity:0}}}}
 @keyframes stage{{0%{{stroke-dashoffset:5;opacity:0}}3%,28%{{opacity:1}}33%,100%{{stroke-dashoffset:-104;opacity:0}}}}
 .stage{{animation:stage 6s ease-in-out infinite}}
-@keyframes sand{{to{{stroke-dashoffset:-14}}}}
 .beam{{animation:beam 8s linear infinite}}
 .pulse{{animation:pulse 5s ease-in-out infinite}}
-.sand{{animation:sand .9s linear infinite}}
 }}
 </style></defs>
-<rect width="1000" height="{height}" fill="url(#base)"/>
-<image width="1000" height="333.333" xlink:href="data:image/jpeg;base64,{jpg}"/>
-<rect width="1000" height="334" fill="url(#fade)"/>
+
+<image width="1000" height="{height}" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/jpeg;base64,{jpg}"/>
+<rect width="1000" height="{height}" fill="url(#fade)"/>
 {effects.strip()}
 {body}
 <path d="M24 6H976L994 24V{height-24}L976 {height-6}H24L6 {height-24}V24Z" fill="none" stroke="#d4aa6b" opacity=".56"/>

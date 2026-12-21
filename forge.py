@@ -26,11 +26,11 @@ def seal(x,y,i,c,delay=0,scale=1):
     <path d="{icons[i]}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></g>'''
 
 def gear_search():
-    s = text(47,57,'FOREVER   /   FURY WARRIOR',17,GOLD,'start',2.8)
-    s += text(44,118,'The Gear Search',52,METAL,'start')
-    s += text(48,162,'10,000 gold   ·   Quick search',23,IVORY,'start')
-    s += rule(215,187,344)
-    s += text(48,224,'EU 111   ·   20 DEC 2026   ·   DEV',16,GOLD,'start',1.7)
+    s = text(500,72,'The Gear Search',47,METAL)
+    s += text(500,112,'Forever   /   Fury Warrior   /   10,000 gold   /   Quick search',21,IVORY)
+    s += rule(500,141,460)
+    s += text(500,456,'EU 111    ·    20 DEC 2026    ·    DEV',16,GOLD,'middle',2.4)
+    s += '<g transform="translate(0 -79)">'
     # The upper and lower input paths converge for selection, then split by goal.
     routes = [('M201 321C258 321 241 373 292 373',GOLD,0),
               ('M201 425C258 425 241 373 292 373',ICE,0),
@@ -51,11 +51,13 @@ def gear_search():
     s += text(378,322,'Budget &amp; gear rules',17,GOLD)
     s += text(624,322,'ForeverSims',17,ICE)
     s += text(875,363,'29g 99s 99c',18,IVORY)+text(875,467,'3g 22s 98c',18,IVORY)
-    effects = """
-    <ellipse cx="612" cy="183" rx="33" ry="40" class="pulse" opacity=".18" color="#ff3921" fill="url(#spark)"/>
-    <ellipse cx="648" cy="284" rx="29" ry="15" class="pulse" style="animation-delay:-2.5s" opacity=".16" color="#50deff" fill="url(#spark)"/>
-    """
-    report('search','auction',504,'How a Fury Warrior gets two recommendations',s,effects)
+    s += '</g>'
+    effects = '''
+    <circle cx="32" cy="302" r="44" class="pulse" opacity=".25" color="#ffa935" fill="url(#spark)"/>
+    <circle cx="952" cy="300" r="42" class="pulse" style="animation-delay:-2.3s" opacity=".25" color="#ffb449" fill="url(#spark)"/>
+    '''
+    report('search','auction',490,'How a Fury Warrior gets two recommendations',s,effects)
+
 
 
 gear_search()

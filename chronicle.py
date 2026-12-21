@@ -97,16 +97,15 @@ def activity(rows):
 def render_history(values, merges, first):
     days = [first + timedelta(days=i) for i in range(90)]
     peak = max(values)
-    s = text(49,54,'GILDRA   /   DEV',18,GOLD,'start',4)
-    s += text(46,102,'Development Chronicle',41,METAL,'start')
-    s += text(49,139,f'{first:%d %b} – {days[-1]:%d %b %Y}',21,IVORY,'start')
-    s += rule(258,161,430)
+    s = text(500,64,'Development Chronicle',43,METAL)
+    s += text(500,101,f'Gildra  /  dev    ·    {first:%d %b} – {days[-1]:%d %b %Y}',20,IVORY)
+    s += rule(500,124,460)
     metrics = [(f'{sum(values):,}','Commits'),(sum(n>0 for n in values),'Active days'),
                (peak,'Peak day'),(merges,'Merges included')]
     for i,(val,key) in enumerate(metrics):
-        x = 89+i*124
-        s += text(x,221,val,42,METAL)+text(x,253,key,17,IVORY)
-    s += '<g transform="translate(0 108)">'
+        x = 230+i*180
+        s += text(x,178,val,44,METAL)+text(x,209,key,19,IVORY)
+    s += '<g transform="translate(0 67)">'
     s += text(45,193,'Commits per day',22,GOLD,'start')
     s += text(955,193,'Shpuntyara   /   Warsaw time',18,IVORY,'end')
 
@@ -131,11 +130,8 @@ def render_history(values, merges, first):
         x=464+i*104
         s+=f'<rect x="{x}" y="400" width="13" height="13" fill="{c}"/>'+label(x+21,413,t,16,ivory,'start')
     s += beam(path,'#fff5bf',12) + '</g>'
-    effects = """
-    <path d="M590.4 199V232" stroke="#fffad4" stroke-width="2" class="sand" stroke-dasharray="3 4"/>
-    <ellipse cx="590" cy="233" rx="31" ry="14" class="pulse" color="#ffae24" fill="url(#spark)" opacity=".32"/>
-    """
-    report('chronicle','time',548,'Gildra dev · 90 complete days of commits by Shpuntyara',s,effects)
+    effects = '<ellipse cx="914" cy="199" rx="39" ry="17" class="pulse" color="#ffaf47" fill="url(#spark)" opacity=".15"/>'
+    report('chronicle','time',509,'Gildra dev · 90 complete days of commits by Shpuntyara',s,effects)
 
 
 if __name__ == '__main__':
