@@ -62,7 +62,7 @@ def control(key,title,index,sub='',wide=False,tint=gold):
     i={'inspect':0,'forge':1,'log':2,'archive':3,'source':1,'infra':0,'ops':2,
        'bench':1,'rules':0,'mydev':2,'myprod':1,'dev':2,'prod':1,'windows':0}.get(key,index%4)
     c,back,base,realm,_,_=realms[i]
-    w,h=(1000,122) if wide else (480,88)
+    w,h=(1000,122) if wide else (480,102)
     mid=h//2
     from random import Random
     rand=Random(key)
@@ -75,11 +75,11 @@ def control(key,title,index,sub='',wide=False,tint=gold):
     for dx,sx in [(0,1),(w,-1)]:
         for dy,sy in [(0,1),(h,-1)]:
             edges+=f'<g transform="translate({dx} {dy}) scale({sx} {sy})" fill="url(#alloy)"><path d="M1 39V1H74L39 6H21L6 21V32Z M8 8H16L8 16Z M11 24L25 10L50 10L28 13Z"/><path d="M3 32L9 40L3 47Z"/></g>'
-    text=label(165 if wide else 96,77 if wide else 54,title,44 if wide else (24 if len(title)>19 else 30),ivory,'start',True,1 if wide else 0)
+    text=label(165 if wide else 113,77 if wide else 62,title,44 if wide else (30 if len(title)>16 else 34),ivory,'start',True,1 if wide else 0)
     if wide:
         text+=label(925,53,realm.upper(),20,c,'end',True,4)+label(925,86,sub,23,ivory,'end')
     else:
-        text+=f'<path d="M433 51L447 37H435M447 37V49" fill="none" stroke="{c}" stroke-width="2"/>'
+        text+=f'<path d="M433 58L447 44H435M447 44V56" fill="none" stroke="{c}" stroke-width="2"/>'
     (folder/(key+'.svg')).write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 <title>{title} · {realm}</title>
 <defs>
@@ -102,7 +102,7 @@ def control(key,title,index,sub='',wide=False,tint=gold):
 </svg>''')
 
 
-for i,(k,title) in enumerate([('source','Gildra'),('infra','Infrastructure'),('ops','DevOps')]):
+for i,(k,title) in enumerate([('source','Gildra'),('infra','Infra'),('ops','DevOps')]):
     control(k,title,i,tint=ice if i==1 else gold)
 for k,title,ico,sub,c in [
     ('inspect','Inspect a build',3,'Fury Warrior   /   10,000 gold',ice),
@@ -111,14 +111,14 @@ for k,title,ico,sub,c in [
     ('archive','Archive',5,'Experiments   /   Tags',gold)]:
     control(k,title,ico,sub,True,c)
 for i,(k,title,ico) in enumerate([
-    ('bench','Benchmark report',6),('rules','Simulation rules',7),
-    ('mydev','My dev commits',4),('myprod','My master commits',4),
+    ('bench','Benchmarks',6),('rules','Sim rules',7),
+    ('mydev','My dev work',4),('myprod','My master work',4),
     ('dev','Development',0),('prod','Production',1),('windows','Windows app',2),
     ('branches','All branches',4),('tags','All tags',5),
-    ('cleanup','Code cleanup',8),('launcher','Launcher preview',2),
-    ('prune','Combat pruning',3),('reuse','Combat reuse',2),
-    ('speed','Simulator performance',6),('rotation','Rotations',2),
-    ('validation','Import validation',7),('console','WowArcana console',1)]):
+    ('cleanup','Code cleanup',8),('launcher','Launcher',2),
+    ('prune','Pruning',3),('reuse','Fight reuse',2),
+    ('speed','Performance',6),('rotation','Rotations',2),
+    ('validation','Validation',7),('console','API console',1)]):
     control(k,title,ico,tint=ice if i in (1,3,5,8,10,12,14,16) else gold)
 
 s=label(500,49,'I build gear optimizers for World of Warcraft.',34,ivory,serif=True)
@@ -139,12 +139,24 @@ s+=label(500,374,'VIEW MEASUREMENTS  ↗',19,ice,spacing=3)
 draw('comparison',1000,401,s,'Two recommendations from the same auction')
 
 for i,(title,sub,icon) in enumerate([
-    ('DEV verification','Both recommendations matched after the upgrade.',7),
-    ('Import recovery','Interrupted imports resume on the intended catalog build.',2),
-    ('Combat benchmarks','Compared cold and prepared searches across 20 runs.',6),
-    ('Retail calibration','Identical searches can join the same player’s running calibration.',3),
-    ('Production release','Shipped Rust gear selection for Retail and Forever.',8)]):
+    ('DEV verification','Both picks matched after the update.',7),
+    ('Import recovery','Resume imports on the correct catalog.',2),
+    ('Combat benchmarks','20 trials with and without preparation.',6),
+    ('Retail calibration','Reuse an active stat calculation.',3),
+    ('Production release','Rust gear selection for Retail and Forever.',8)]):
     c=gold if i%2==0 else ice
-    s=mark(60,53,icon,c)+label(112,44,title,28,ivory,'start',True)+label(112,79,sub,21,c,'start')
-    s+=label(935,62,'↗',27,c)
-    draw('entry'+str(i),1000,106,s,title,c)
+    s=mark(60,60,icon,c)+label(112,50,title,38,ivory,'start',True)+label(112,94,sub,29,c,'start')
+    s+=f'<path d="M923 72L945 50H926M945 50V69" fill="none" stroke="{c}" stroke-width="3"/>'
+    draw('entry'+str(i),1000,120,s,title,c)
+
+# Reserve the same breathing room above and below each row on GitHub.
+for file in folder.glob('*.svg'):
+    if file.stem in ('anduin','illidan'):
+        continue
+    import re
+    content=file.read_text()
+    def pad(m):
+        w,h=map(int,m.groups())
+        gap=6 if w==480 else 7
+        return f'width="{w}" height="{h+gap*2}" viewBox="0 -{gap} {w} {h+2*gap}"'
+    file.write_text(re.sub(r'width="(\d+)" height="(\d+)" viewBox="0 0 \d+ \d+"',pad,content,count=1))
