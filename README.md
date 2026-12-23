@@ -5,7 +5,7 @@
 <br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
 
 <div align="center">
-<a href="https://github.com/Gildra-Foundation/Vidarr"><img src="https://raw.githubusercontent.com/Shpuntyara/Shpuntyara/0fe37f5a8075b222f0f8225c25650264989b59c9/art/vidarr.svg" width="100%" align="middle" alt="Vidarr · World of Warcraft gear optimizer for Retail and Forever"></a>
+<a href="https://github.com/Gildra-Foundation/Vidarr"><img src="https://raw.githubusercontent.com/Shpuntyara/Shpuntyara/a4c5cc9c6f70d8dc5cd1fa127765ac97d28f9912/art/vidarr.svg" width="100%" align="middle" alt="Vidarr · World of Warcraft gear optimizer for Retail and Forever"></a>
 <br><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></div>
 
 <div align="center">
