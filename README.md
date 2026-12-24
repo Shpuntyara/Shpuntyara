@@ -28,10 +28,6 @@
 <br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
 
 <div align="center">
-<a href="https://github.com/Gildra-Foundation/Gildra/commits/dev/"><img src="art/chronicle.svg?v=caverns3" width="100%" align="middle" alt="My commits on Gildra dev over the last 90 complete days, including merges"></a>
-<br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
-
-<div align="center">
 <img src="https://raw.githubusercontent.com/Shpuntyara/Shpuntyara/b8fa53c08e6e95015d0b8eca31d2a35de6e6641e/art/gear/standards.svg" width="100%" align="middle" alt="Arsenal — Rust, Go, Python, TypeScript, PostgreSQL, Docker, Linux and CI/CD">
 <br><a><img src="art/ui/rule.svg?v=spacing2" width="100%" align="middle" alt=""></a></div>
 
